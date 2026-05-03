@@ -4,7 +4,6 @@ A Rhino 8 plugin that turns a Rhino 3D part into a robot program for clay 3D pri
 
 > **Status:** Alpha 1.2.1 — actively used at the CyberCraft Lab, not feature-frozen, not independently audited. Generated robot programs MUST be reviewed in RoboDK simulation before running on real hardware.
 
-<!-- TODO: replace with photo of CCL-ALTAR-01 cell mid-print -->
 ![PXL_20251126_143954175_3](uploads/adb4c25e23b3364723ed21b1e6052ada/PXL_20251126_143954175_3.jpg){width=900 height=438}
 
 ## Hardware at a glance
