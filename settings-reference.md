@@ -33,7 +33,7 @@ Pre-1.2 settings.json (which had explicit XMin/XMax/YMin/YMax) migrate automatic
 
 | Field | Type | Default | Notes |
 |---|---|---|---|
-| `NozzleTool` | string | `T11` | One of `T10`, `T11`, `T12` — the RoboDK reference frame for the active nozzle. Sets the tool change in the post-processed output. Currently the only Tool group field; nozzle-parameter expansion (sizes, behaviors per nozzle) is tracked as GitLab #12. |
+| `NozzleTool` | string | `T11` | One of `T10`, `T11`, `T12` — the RoboDK reference frame for the active nozzle. Sets the tool change in the post-processed output. Currently the only Tool group field; nozzle-parameter expansion (sizes, behaviors per nozzle) is tracked as #12. |
 
 ## Toolpath
 

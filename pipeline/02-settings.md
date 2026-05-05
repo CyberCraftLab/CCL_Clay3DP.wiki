@@ -10,7 +10,7 @@ Click `Settings` at the top of the panel. The Settings dialog opens — a landsc
 |---|---|
 | **Clay Material** | Preset (Porcelain / Stoneware / Earthenware), bead diameter, max overhang angle, min layer-bond ratio, density, water %, shrinkage compensation |
 | **Build Volume** | Width × Depth × Height in mm (centered on world origin) |
-| **Tool / Nozzle** | Nozzle dropdown (T10 / T11 / T12) — placeholder for the planned nozzle expansion (GitLab #12) |
+| **Tool / Nozzle** | Nozzle dropdown (T10 / T11 / T12) — placeholder for the planned nozzle expansion (#12) |
 | **Toolpath** | Spiral / Layer mode, Outer Wall Bracing, Spiral follows curve normal, layer height, frames per layer, start angle, CCW/CW direction |
 | **Robot / Extruder** | Feed rate, max wrist velocity, spindle speed (S-value), RoboDK paths |
 
