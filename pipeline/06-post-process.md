@@ -25,7 +25,7 @@ The bundled post is a modification of RoboDK Inc.'s original KUKA CNC 2.1 ISG Ke
 - **Extruder lead compensation** — inserts a timing offset between motion and SPD command, accounting for the latency between commanding the extruder and clay actually arriving at the nozzle.
 - **`G4 X<seconds>` dwell** — converts RoboDK's `G4 P<ms>` to KUKA's `G4 X<seconds>` (divides by 1000). See [G-code conventions](gcode-conventions) for the unit-conversion rule.
 
-The CCL modifications are listed in the post's file header and in the [NOTICE](https://gitlab.oth-regensburg.de/bac39641/ccl_clay3dp/-/blob/main/NOTICE) at the repo root.
+The CCL modifications are listed in the post's file header and in the [NOTICE](https://github.com/CyberCraftLab/CCL_Clay3DP/blob/main/NOTICE) at the repo root.
 
 ## Verifying the output
 

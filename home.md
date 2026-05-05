@@ -34,6 +34,6 @@ Walkthrough with screenshots: see [The pipeline](pipeline).
 
 ## For developers
 
-For the architectural deep-dive (every method, every cached field, every gate), see [`ARCHITECTURE.md`](https://gitlab.oth-regensburg.de/bac39641/ccl_clay3dp/-/blob/main/ARCHITECTURE.md) in the code repo.
+For the architectural deep-dive (every method, every cached field, every gate), see [`ARCHITECTURE.md`](https://github.com/CyberCraftLab/CCL_Clay3DP/blob/main/ARCHITECTURE.md) in the code repo.
 
 The [Contributing](contributing) page covers dev environment setup, branch conventions, and the lab's specific quirks (Eto popup centering, S1 idle, gcode-via-post-processor only).

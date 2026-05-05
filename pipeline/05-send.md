@@ -21,7 +21,7 @@ If the previous slice's post-slice build-volume check armed the overflow flag, *
 7. **Bind** — find the `3DP_Template` machining project, call `setMachiningParameters` with the curve.
 8. **Hand off** — Python keeps running while RoboDK regenerates the program. C# returns after a 5 s wait that catches fast failures.
 
-For the full diagram with every gate and call, see [`ARCHITECTURE.md` § 4](https://gitlab.oth-regensburg.de/bac39641/ccl_clay3dp/-/blob/main/ARCHITECTURE.md).
+For the full diagram with every gate and call, see [`ARCHITECTURE.md` § 4](https://github.com/CyberCraftLab/CCL_Clay3DP/blob/main/ARCHITECTURE.md).
 
 ## What gets sent — every setting
 

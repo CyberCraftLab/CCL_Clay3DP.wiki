@@ -27,7 +27,7 @@ The C# plugin in this repository. Responsibilities:
 - Bake everything back to Rhino layers
 - Hand the frames + station settings off to RoboDK via a Python subprocess
 
-Internal architecture is documented exhaustively in [`ARCHITECTURE.md`](https://gitlab.oth-regensburg.de/bac39641/ccl_clay3dp/-/blob/main/ARCHITECTURE.md) at the code repo root. The dependency direction is: **UI → Settings → Analysis → RoboDK → Core → Models** (Models is the leaf, has no deps).
+Internal architecture is documented exhaustively in [`ARCHITECTURE.md`](https://github.com/CyberCraftLab/CCL_Clay3DP/blob/main/ARCHITECTURE.md) at the code repo root. The dependency direction is: **UI → Settings → Analysis → RoboDK → Core → Models** (Models is the leaf, has no deps).
 
 > 📷 _Screenshot of the docked panel inside Rhino, with a part selected and toolpath visible._
 

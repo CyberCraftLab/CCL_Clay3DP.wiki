@@ -1,22 +1,22 @@
 # Releases
 
-CCL_Clay3DP follows [Semantic Versioning](https://semver.org/) with an `-alpha` suffix while pre-release. Every release is tagged in git, summarized in [`CHANGELOG.md`](https://gitlab.oth-regensburg.de/bac39641/ccl_clay3dp/-/blob/main/CHANGELOG.md), and published as a **GitLab Release object** with the dist bundle attached.
+CCL_Clay3DP follows [Semantic Versioning](https://semver.org/) with an `-alpha` suffix while pre-release. Every release is tagged in git, summarized in [`CHANGELOG.md`](https://github.com/CyberCraftLab/CCL_Clay3DP/blob/main/CHANGELOG.md), and published as a **GitHub Release object** with the dist bundle attached.
 
-Download the latest from **[Releases](https://gitlab.oth-regensburg.de/bac39641/ccl_clay3dp/-/releases)** on GitLab.
+Download the latest from **[Releases](https://github.com/CyberCraftLab/CCL_Clay3DP/releases)** on GitHub.
 
-> 📷 _GitLab Releases page screenshot showing the latest release with the dist bundle attached._
+> 📷 _GitHub Releases page screenshot showing the latest release with the dist bundle attached._
 
 ## Released versions
 
 | Version | Date | Highlights |
 |---|---|---|
-| **[1.2.1-alpha](https://gitlab.oth-regensburg.de/bac39641/ccl_clay3dp/-/tags/v1.2.1-alpha)** | 2026-05-03 | Panel handler / timer leak fix; ARCHITECTURE.md refresh; code-review cleanup |
-| **[1.2.0-alpha](https://gitlab.oth-regensburg.de/bac39641/ccl_clay3dp/-/tags/v1.2.0-alpha)** | 2026-05-03 | Settings UI redesign (landscape 3-col); Material section expansion (Water %, Shrinkage); build-volume safety; auto-rebuild on settings + geometry change; Skirt + Base in Preview; elliptical-pipe preview; ARCHITECTURE.md added |
-| **[1.1.1-alpha](https://gitlab.oth-regensburg.de/bac39641/ccl_clay3dp/-/tags/v1.1.1-alpha)** | 2026-04-25 | Skirt; Build Volume preview; Print Position marker; auto-translate to origin; Import/Export settings; bundled CCL RoboDK config; PBR clay material per preset; spiral-follows-curve-normal; Outer Wall Bracing ruled-geometry gate |
-| **[1.1.0-alpha](https://gitlab.oth-regensburg.de/bac39641/ccl_clay3dp/-/tags/v1.1.0-alpha)** | earlier | Initial polish-branch base — Spiral / Layer modes, printability analyzer, RoboDK Send, original Inner Wall Bracing |
-| **[1.0.3-alpha](https://gitlab.oth-regensburg.de/bac39641/ccl_clay3dp/-/tags/v1.0.3-alpha)** | earlier | Earliest tagged version |
+| **[1.2.1-alpha](https://github.com/CyberCraftLab/CCL_Clay3DP/releases/tag/v1.2.1-alpha)** | 2026-05-03 | Panel handler / timer leak fix; ARCHITECTURE.md refresh; code-review cleanup |
+| **[1.2.0-alpha](https://github.com/CyberCraftLab/CCL_Clay3DP/releases/tag/v1.2.0-alpha)** | 2026-05-03 | Settings UI redesign (landscape 3-col); Material section expansion (Water %, Shrinkage); build-volume safety; auto-rebuild on settings + geometry change; Skirt + Base in Preview; elliptical-pipe preview; ARCHITECTURE.md added |
+| **[1.1.1-alpha](https://github.com/CyberCraftLab/CCL_Clay3DP/releases/tag/v1.1.1-alpha)** | 2026-04-25 | Skirt; Build Volume preview; Print Position marker; auto-translate to origin; Import/Export settings; bundled CCL RoboDK config; PBR clay material per preset; spiral-follows-curve-normal; Outer Wall Bracing ruled-geometry gate |
+| **[1.1.0-alpha](https://github.com/CyberCraftLab/CCL_Clay3DP/releases/tag/v1.1.0-alpha)** | earlier | Initial polish-branch base — Spiral / Layer modes, printability analyzer, RoboDK Send, original Inner Wall Bracing |
+| **[1.0.3-alpha](https://github.com/CyberCraftLab/CCL_Clay3DP/releases/tag/v1.0.3-alpha)** | earlier | Earliest tagged version |
 
-For full per-release detail (Added / Changed / Fixed / Removed / Migration notes), read [`CHANGELOG.md`](https://gitlab.oth-regensburg.de/bac39641/ccl_clay3dp/-/blob/main/CHANGELOG.md). The wiki only summarizes; the changelog is canonical.
+For full per-release detail (Added / Changed / Fixed / Removed / Migration notes), read [`CHANGELOG.md`](https://github.com/CyberCraftLab/CCL_Clay3DP/blob/main/CHANGELOG.md). The wiki only summarizes; the changelog is canonical.
 
 ## Dist bundle convention
 
@@ -66,18 +66,18 @@ For maintainers cutting a new release:
 - [ ] Copy DLL, dependency, post-processor, station folder, README, CHANGELOG, LICENSE, NOTICE
 - [ ] Zip the folder
 
-### Create the GitLab Release object
+### Create the GitHub Release object
 
-- [ ] On GitLab, **Deployments → Releases → New release**
+- [ ] On GitHub, **Releases → Draft a new release** (right sidebar of the repo home, or `…/releases/new`)
 - [ ] Tag: `vX.Y.Z-alpha`
 - [ ] Title: `CCL_Clay3DP vX.Y.Z-alpha`
 - [ ] Notes: copy the relevant CHANGELOG section
 - [ ] Attach the zip as a release asset
 - [ ] Publish
 
-> ⚠ **The git tag and the GitLab Release object are separate.** Pushing a tag does NOT create a Release. The Release object is what users see on the Releases page and what carries the dist bundle download. Skip this step and the release is invisible.
+> ⚠ **The git tag and the GitHub Release object are separate.** Pushing a tag does NOT create a Release. The Release object is what users see on the Releases page and what carries the dist bundle download. Skip this step and the release is invisible.
 
-> 📷 _GitLab "New release" form filled out with tag, title, notes, and attached zip._
+> 📷 _GitHub "New release" form filled out with tag, title, notes, and attached zip._
 
 ### Post-release
 
@@ -90,11 +90,11 @@ For maintainers cutting a new release:
 The v1.2.0 / 1.2.1 cycle exposed a few easy-to-miss steps:
 
 - **Forgot the README version bump** in 1.2.0 — caught and patched in 1.2.1.
-- **Forgot the GitLab Release object** initially — git tag was pushed but no Release page existed. The checklist above makes this an explicit item.
+- **Forgot the GitHub Release object** initially — git tag was pushed but no Release page existed. The checklist above makes this an explicit item.
 - **Forgot the post-tag csproj bump** initially — committed via `ce6c058` after the fact. Now an explicit post-release step.
 
 ## See also
 
-- [`CHANGELOG.md`](https://gitlab.oth-regensburg.de/bac39641/ccl_clay3dp/-/blob/main/CHANGELOG.md) — canonical per-release detail
+- [`CHANGELOG.md`](https://github.com/CyberCraftLab/CCL_Clay3DP/blob/main/CHANGELOG.md) — canonical per-release detail
 - [Install](install) — how to consume a release
 - [Contributing](contributing) — how to land changes that go into a release

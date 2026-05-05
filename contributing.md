@@ -12,7 +12,7 @@ This page covers what you need to know to contribute code, post-processor change
 - **RoboDK** running locally for end-to-end testing
 
 ```bash
-git clone https://gitlab.oth-regensburg.de/bac39641/ccl_clay3dp.git
+git clone https://github.com/CyberCraftLab/CCL_Clay3DP.git
 cd ccl_clay3dp/CCL_Clay3DP
 dotnet build
 ```
@@ -23,7 +23,7 @@ The output `bin/Debug/CCL_Clay3DP.dll` can be loaded in Rhino via `_PlugInManage
 
 ## Architecture before code
 
-Before changing anything non-trivial, read [`ARCHITECTURE.md`](https://gitlab.oth-regensburg.de/bac39641/ccl_clay3dp/-/blob/main/ARCHITECTURE.md) — eight Mermaid diagrams + tables documenting:
+Before changing anything non-trivial, read [`ARCHITECTURE.md`](https://github.com/CyberCraftLab/CCL_Clay3DP/blob/main/ARCHITECTURE.md) — eight Mermaid diagrams + tables documenting:
 
 - Folder map and dependency direction
 - Every panel button and what it triggers
@@ -70,18 +70,18 @@ Eto layout gotchas worth knowing:
 
 ### No personal data on the wiki
 
-Per OTH IT guidelines, **no laptop hostnames, full personal-account paths, or other identifying data** appear in wiki content or commit metadata. The wiki's "Last edited by" indicator on GitLab bypasses `.mailmap`, so:
+Per OTH IT guidelines, **no laptop hostnames, full personal-account paths, or other identifying data** appear in wiki content or commit metadata. The wiki's "Last edited by" indicator on GitHub bypasses `.mailmap`, so:
 
 - New wiki clones must set local `user.name` / `user.email` to the canonical identity (Christophe Barlieb / christophe.barlieb@oth-regensburg.de). The global git config is fixed as of 2026-05-03 but verify per-clone if you cloned earlier.
 - Screenshots must be scrubbed for window titles, taskbar usernames, and RoboDK license info.
 
 ## Branching
 
-- `main` — released and release-candidate work; protected on GitLab
+- `main` — released and release-candidate work; protected on GitHub
 - Feature branches — short-lived, named `<area>-<feature>` (e.g. `settings-ui`, `audit-redact-settings-ini`)
 - Tags — annotated, named `vX.Y.Z-alpha` (or `vX.Y.Z` post-alpha)
 
-For destructive history operations (filter-repo, force-push, tag rewrite), GitLab branch protection must be toggled before the push, and `--force-with-lease` needs an established remote-tracking ref via `git fetch` first.
+For destructive history operations (filter-repo, force-push, tag rewrite), GitHub branch protection must be toggled before the push, and `--force-with-lease` needs an established remote-tracking ref via `git fetch` first.
 
 ## Adapting to your own lab
 
@@ -100,9 +100,9 @@ Credit back to the CyberCraft Lab and Prof. Barlieb is appreciated but not legal
 
 ## Wiki contributions
 
-The wiki lives at `https://gitlab.oth-regensburg.de/bac39641/ccl_clay3dp/-/wikis/` and is backed by a separate git repo at the same URL with `.wiki.git`. Two ways to edit:
+The wiki lives at `https://github.com/CyberCraftLab/CCL_Clay3DP/wiki/` and is backed by a separate git repo at the same URL with `.wiki.git`. Two ways to edit:
 
-- **Web UI** — edit any page directly on GitLab. Saves to a single `Update <page>` commit.
+- **Web UI** — edit any page directly on GitHub. Saves to a single `Update <page>` commit.
 - **Local clone** — `git clone <wiki-url>.wiki.git`, edit markdown files, commit + push. Better for batch changes or when adding multiple linked pages.
 
 The sidebar (`_sidebar.md`) controls the persistent left rail; update it when you add a new top-level page.
@@ -111,10 +111,10 @@ Mermaid renders natively. Image attachments live under `uploads/` (drag-and-drop
 
 ## Future direction
 
-A **Grasshopper component pair** under the [CyberCraft Toolbox](https://gitlab.oth-regensburg.de/bac39641) umbrella is planned to address cross-platform compatibility (macOS support) and to unify Clay3DP, Corals, and TreeSupports as separate-but-related components on one CyberCraft GH tab. Track this work via GitLab issues when scoping begins.
+A **Grasshopper component pair** under the [CyberCraft Toolbox](https://github.com/CyberCraftLab) umbrella is planned to address cross-platform compatibility (macOS support) and to unify Clay3DP, Corals, and TreeSupports as separate-but-related components on one CyberCraft GH tab. Track this work via GitHub issues when scoping begins.
 
 ## Reporting issues
 
-- **Bugs** — GitLab Issues on the project. Include Rhino version, RoboDK version, steps to reproduce, and the `%TEMP%/ccl_clay3dp_<TIMESTAMP>.log` if the issue is in the Send pipeline.
+- **Bugs** — GitHub Issues on the project. Include Rhino version, RoboDK version, steps to reproduce, and the `%TEMP%/ccl_clay3dp_<TIMESTAMP>.log` if the issue is in the Send pipeline.
 - **Hardware-side issues** (calibration drift, ratio-pot questions) — flag in the lab study log and ping Prof. Barlieb.
 - **Security / IT compliance issues** — do not open as a public Issue. Email christophe.barlieb@oth-regensburg.de directly.

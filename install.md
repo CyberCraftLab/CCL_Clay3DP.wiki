@@ -33,7 +33,7 @@ This page covers the full install on **Windows**. macOS is not currently support
 
 ### 1. Download the release bundle
 
-Go to **[Releases](https://gitlab.oth-regensburg.de/bac39641/ccl_clay3dp/-/releases)** on GitLab and download the latest tagged bundle (e.g. `CCL_Clay3DP-v1.2.1-alpha.zip`).
+Go to **[Releases](https://github.com/CyberCraftLab/CCL_Clay3DP/releases)** on GitHub and download the latest tagged bundle (e.g. `CCL_Clay3DP-v1.2.1-alpha.zip`).
 
 Unzip it anywhere; you'll get a folder containing:
 
@@ -104,7 +104,7 @@ Skip to [First run](#first-run).
 ### 1. Clone the repository
 
 ```bash
-git clone https://gitlab.oth-regensburg.de/bac39641/ccl_clay3dp.git
+git clone https://github.com/CyberCraftLab/CCL_Clay3DP.git
 cd ccl_clay3dp
 ```
 
@@ -158,7 +158,7 @@ If those buttons unlock, the plugin is installed and ready. Continue to [The pip
 | `3DP_Template` machining project not found | Open `3DP_v0.4.rdk` in RoboDK once, verify the machining project exists, and save the station file. |
 | Build fails with "file in use" | Rhino has the DLL locked. Close Rhino and rebuild. |
 
-For details on every Settings field, see [Settings reference](settings-reference). For deeper architectural questions, see [`ARCHITECTURE.md`](https://gitlab.oth-regensburg.de/bac39641/ccl_clay3dp/-/blob/main/ARCHITECTURE.md) in the code repo.
+For details on every Settings field, see [Settings reference](settings-reference). For deeper architectural questions, see [`ARCHITECTURE.md`](https://github.com/CyberCraftLab/CCL_Clay3DP/blob/main/ARCHITECTURE.md) in the code repo.
 
 ---
 
@@ -166,6 +166,6 @@ For details on every Settings field, see [Settings reference](settings-reference
 
 The Rhino plugin targets **.NET Framework 4.8** (Windows-only) and uses Windows-specific subprocess launching (`cmd.exe`) for RoboDK integration. It will not load on Rhino for Mac, and compiling from source on macOS will not produce a working build.
 
-**Cross-platform plan:** rather than porting this plugin, the lab is moving toward a **Grasshopper component pair** under the [CyberCraft Toolbox](https://gitlab.oth-regensburg.de/bac39641) umbrella. That GH component will be cross-platform from day one and will subsume the Clay3DP workflow alongside Corals and TreeSupports as separate-but-related tools under one CyberCraft Grasshopper tab.
+**Cross-platform plan:** rather than porting this plugin, the lab is moving toward a **Grasshopper component pair** under the [CyberCraft Toolbox](https://github.com/CyberCraftLab) umbrella. That GH component will be cross-platform from day one and will subsume the Clay3DP workflow alongside Corals and TreeSupports as separate-but-related tools under one CyberCraft Grasshopper tab.
 
 Track this work in the [Contributing](contributing) page when it lands. For now, Mac users should run Rhino on a Windows VM or workstation.

@@ -40,7 +40,7 @@ Three guards block bad inputs before they reach the robot:
 2. **Layer height ≤ bead diameter.** Layer height larger than the bead is physically impossible (clay can't span a vertical gap larger than itself). Rejected with a popup before any state changes.
 3. **Build volume.** A part's bbox or its sliced toolpath is checked against the configured cell envelope. Pre-slice overflow shows a cancellable popup; post-slice overflow hard-blocks Send to RoboDK until the issue is resolved.
 
-For the implementation of all gates plus cached panel state, see [`ARCHITECTURE.md`](https://gitlab.oth-regensburg.de/bac39641/ccl_clay3dp/-/blob/main/ARCHITECTURE.md).
+For the implementation of all gates plus cached panel state, see [`ARCHITECTURE.md`](https://github.com/CyberCraftLab/CCL_Clay3DP/blob/main/ARCHITECTURE.md).
 
 ## Step pages
 
