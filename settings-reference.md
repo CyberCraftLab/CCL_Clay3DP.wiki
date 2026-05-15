@@ -40,7 +40,9 @@ Pre-1.2 settings.json (which had explicit XMin/XMax/YMin/YMax) migrate automatic
 | Field | Type | Default | Notes |
 |---|---|---|---|
 | `SpiralSlice` | bool | true | True = Spiral mode (vase, continuous spiral). False = Layer mode. |
-| `OuterWallBracing` | bool | false | Layer mode only. Adds triangle-wave rib per layer. **Requires ruled geometry**. |
+| `OuterWallBracing` | bool | false | Layer mode only. Adds a bracing rib per layer (zigzag by default, or sinusoidal — see `SinusoidalBracing`). Wall-contact points kiss the outer-wall bead by half a bead width ("french kiss" overlap, Issue #11). **Requires ruled geometry**. |
+| `BracingContactPoints` | int | 60 | Layer + Bracing only. Number of times the bracing toolpath touches the outer wall per layer — countable by eye in the viewport. Range 4..500. Decoupled from `FramesPerLayer` (Issue #11) so bracing density is independent of toolpath sampling. |
+| `SinusoidalBracing` | bool | false | Layer + Bracing only. When true, the rib is a smooth cosine wave instead of a triangle-wave zigzag. Same contact-point count; gentler on robot accel/decel because there are no corner reversals. |
 | `SpiralFollowsCurveNormal` | bool | false | Spiral mode only. Banks the build plate to follow the surface normal. Off by default; warns when enabled. |
 | `LayerHeight` | mm | 1.8 | Z step between contours. **Must be ≤ BeadDiameter** — slice rejects otherwise. |
 | `FramesPerLayer` | int | varies | Number of robot frames generated per contour. Higher = smoother + slower. |

@@ -10,7 +10,7 @@ Click `1. Slice` in the panel. The plugin picks the geometry (if not already sel
 |---|---|---|
 | `3DP::Spiral Toolpath` | Continuous spiral curve (Spiral mode) | Spiral mode only |
 | `3DP::Outer Toolpath` | Outer wall curve per layer (Layer mode) | Layer mode only |
-| `3DP::Bracing Toolpath` | Triangle-wave rib per layer | Layer mode + Bracing |
+| `3DP::Bracing Toolpath` | Zigzag or sinusoidal rib per layer (see [Settings reference](settings-reference)) | Layer mode + Bracing |
 | `3DP::Skirt` | 15 mm outward-offset loop from the lowest contour | Always |
 | `3DP::Build Volume` | Wireframe box of the configured cell envelope | Always |
 | `3DP::Print Position` | RGB axis cross at world origin | Always |
@@ -20,7 +20,7 @@ Click `1. Slice` in the panel. The plugin picks the geometry (if not already sel
 ## Slice modes
 
 - **Spiral Slice** — vase mode. One continuous spiral between horizontal contours; no Z-seam.
-- **Layer Slice** — discrete planar layer contours. With **Outer Wall Bracing** enabled, each layer also gets a triangle-wave rib anchored to an inward-offset projection. Robot prints **outer wall → bracing → next layer**.
+- **Layer Slice** — discrete planar layer contours. With **Outer Wall Bracing** enabled, each layer also gets a structural rib anchored to an inward-offset projection. The rib is either a **zigzag** (sharp triangle wave, default) or a **sinusoidal cosine wave** (smoother robot motion, no corner reversals) — toggle in Settings. Wall-contact points sit half a bead width inboard of the contour centerline so the bracing bead's outer edge tangentially meets the outer-wall bead at the contour centerline ("french kiss" overlap — Issue #11) for solid structural bonding. Robot prints **outer wall → bracing → next layer**.
 
 Bracing only runs on **ruled / extrudable** geometry (cylinders, prisms, cones, planar extrusions). Free-form Breps are rejected up front — the per-layer seam-align algorithm wanders on organic shapes and produces a twisted unprintable structure.
 
