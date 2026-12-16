@@ -27,5 +27,6 @@
 
 ### Project
 - [Lab studies](lab-studies)
+- [Photos needed](photos-needed)
 - [Releases](releases)
 - [Contributing](contributing)

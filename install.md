@@ -2,7 +2,7 @@
 
 CCL_Clay3DP is a Rhino 8 plugin. You install one `.dll` in Rhino, run the `CCL_Clay3DP` command, and a dockable panel appears. The panel drives RoboDK. For the RoboDK side to work you also install a KUKA post-processor file, and optionally the lab's RoboDK UI config.
 
-This page covers the full install on **Windows**. macOS is not supported; see [the end of this page](#macos--not-currently-supported).
+This page covers the full install on **Windows**. macOS is not supported; see [the end of this page](#macos-not-currently-supported).
 
 ---
 

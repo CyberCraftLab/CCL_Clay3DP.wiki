@@ -4,17 +4,16 @@ CCL_Clay3DP follows [Semantic Versioning](https://semver.org/) with an `-alpha` 
 
 Download the latest from **[Releases](https://github.com/CyberCraftLab/CCL_Clay3DP/releases)** on GitHub.
 
-> 📷 _GitHub Releases page screenshot showing the latest release with the dist bundle attached._
-
 ## Released versions
 
 | Version | Date | Highlights |
 |---|---|---|
+| **1.3.0-alpha** (next) | not yet tagged | On `main`, awaiting lab checks. New dock panel ("Workflow Rail") with preset chips and mode switch; uniform-spacing toolpaths; configurable outer-wall bracing; post-processor retract handling and HSC smoothing at 0.2 mm / 5°. Install it by [building from source](install#path-b-build-from-source) until the release is out |
 | **[1.2.1-alpha](https://github.com/CyberCraftLab/CCL_Clay3DP/releases/tag/v1.2.1-alpha)** | 2026-05-03 | Panel handler / timer leak fix; ARCHITECTURE.md refresh; code-review cleanup |
 | **[1.2.0-alpha](https://github.com/CyberCraftLab/CCL_Clay3DP/releases/tag/v1.2.0-alpha)** | 2026-05-03 | Settings UI redesign (landscape 3-col); Material section expansion (Water %, Shrinkage); build-volume safety; auto-rebuild on settings + geometry change; Skirt + Base in Preview; elliptical-pipe preview; ARCHITECTURE.md added |
 | **[1.1.1-alpha](https://github.com/CyberCraftLab/CCL_Clay3DP/releases/tag/v1.1.1-alpha)** | 2026-04-25 | Skirt; Build Volume preview; Print Position marker; auto-translate to origin; Import/Export settings; bundled CCL RoboDK config; PBR clay material per preset; spiral-follows-curve-normal; Outer Wall Bracing ruled-geometry gate |
-| **[1.1.0-alpha](https://github.com/CyberCraftLab/CCL_Clay3DP/releases/tag/v1.1.0-alpha)** | earlier | Initial polish-branch base — Spiral / Layer modes, printability analyzer, RoboDK Send, original Inner Wall Bracing |
-| **[1.0.3-alpha](https://github.com/CyberCraftLab/CCL_Clay3DP/releases/tag/v1.0.3-alpha)** | earlier | Earliest tagged version |
+| **[1.1.0-alpha](https://github.com/CyberCraftLab/CCL_Clay3DP/releases/tag/v1.1.0-alpha)** | 2026-04-21 | Initial polish-branch base — Spiral / Layer modes, printability analyzer, RoboDK Send, original Inner Wall Bracing |
+| **[1.0.3-alpha](https://github.com/CyberCraftLab/CCL_Clay3DP/releases/tag/v1.0.3-alpha)** | 2026-04-19 | Earliest tagged version |
 
 For full per-release detail (Added / Changed / Fixed / Removed / Migration notes), read [`CHANGELOG.md`](https://github.com/CyberCraftLab/CCL_Clay3DP/blob/main/CHANGELOG.md). The wiki only summarizes; the changelog is canonical.
 
@@ -38,7 +37,7 @@ CCL_Clay3DP-vX.Y.Z-alpha/
 └── NOTICE
 ```
 
-The bundle is build-output only — no source. To compile from source, see [Install — Path B](install#path-b--build-from-source).
+The bundle is build-output only — no source. To compile from source, see [Install — Path B](install#path-b-build-from-source).
 
 ## Release workflow checklist
 
@@ -50,13 +49,12 @@ For maintainers cutting a new release:
 - [ ] Add a CHANGELOG.md entry under `## [X.Y.Z-alpha] — <date>` with Added / Changed / Fixed / Removed / Migration sections as relevant
 - [ ] Bump the version line in `README.md` (top of file)
 - [ ] Clean build: `dotnet build -c Release`
-- [ ] Run gitleaks on working tree: `gitleaks detect`
-- [ ] Verify `gitleaks` reports zero findings
+- [ ] Run gitleaks on the working tree (`gitleaks detect`) and confirm zero findings. The pre-commit hook and the GitHub `gitleaks` Action check again on every commit and PR
 
 ### Tag and push
 
-- [ ] `git tag vX.Y.Z-alpha` (annotated optional)
-- [ ] `git push origin main`
+- [ ] Land the release changes on `main` through a pull request (`main` is protected)
+- [ ] `git tag vX.Y.Z-alpha` on the merge commit
 - [ ] `git push origin vX.Y.Z-alpha`
 
 ### Build dist bundle
@@ -68,16 +66,10 @@ For maintainers cutting a new release:
 
 ### Create the GitHub Release object
 
-- [ ] On GitHub, **Releases → Draft a new release** (right sidebar of the repo home, or `…/releases/new`)
-- [ ] Tag: `vX.Y.Z-alpha`
-- [ ] Title: `CCL_Clay3DP vX.Y.Z-alpha`
-- [ ] Notes: copy the relevant CHANGELOG section
-- [ ] Attach the zip as a release asset
-- [ ] Publish
+- [ ] `gh release create vX.Y.Z-alpha dist/CCL_Clay3DP-vX.Y.Z-alpha.zip --prerelease --title "CCL_Clay3DP vX.Y.Z-alpha" --notes "<summary + link to CHANGELOG>"`
+- [ ] Or on GitHub: **Releases → Draft a new release**, pick the tag, same title, tick **Set as a pre-release**, attach the zip, publish
 
 > ⚠ **The git tag and the GitHub Release object are separate.** Pushing a tag does NOT create a Release. The Release object is what users see on the Releases page and what carries the dist bundle download. Skip this step and the release is invisible.
-
-> 📷 _GitHub "New release" form filled out with tag, title, notes, and attached zip._
 
 ### Post-release
 

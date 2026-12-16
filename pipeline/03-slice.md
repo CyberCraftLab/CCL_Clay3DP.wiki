@@ -63,7 +63,7 @@ Every print starts with a **skirt**: one loop on the build plate, 15 mm outside 
 
 ## Base raft (optional)
 
-Tick **Enable base (multi-layer raft)** in Settings → Toolpath to print a solid base under the part. It is 2–10 layers (default 3) of contour plus alternating ±45° cross-hatch infill, at a line spacing equal to the bead diameter. The part body is lifted by the raft height. Use it for vase-style parts that would otherwise have an open bottom, or a narrow footprint that needs more grip.
+Tick **Enable base (multi-layer raft)** in Settings → Toolpath to print a solid base under the part. It is 2–10 layers (default 3) of contour plus alternating ±45° cross-hatch infill, with lines spaced 1.5 × the bead diameter (about 67 % fill). The part body is lifted by the raft height. Use it for vase-style parts that would otherwise have an open bottom, or a narrow footprint that needs more grip.
 
 ## Shrinkage compensation (optional)
 

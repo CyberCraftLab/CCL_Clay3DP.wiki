@@ -4,15 +4,22 @@ This page documents the clay-side parameters: presets, water % convention, and s
 
 ## Clay presets
 
-The plugin ships three presets in `Models/ClayPresets.cs`. Selecting one in **Settings → Clay Material → Preset** overwrites bead diameter, max overhang, bond ratio, density, and the PBR material used in Preview Clay Model.
+The plugin ships three presets (`Models/ClayPresets.cs`). Pick one with the chips in the panel or in **Settings → Clay Material → Preset**. A preset sets these fields; everything else stays as it was:
 
-| Preset | Use for | Notes |
-|---|---|---|
-| **Porcelain** | Fine, smooth surfaces; small parts | Tighter bond ratio, higher subsurface for translucent rendering |
-| **Stoneware** | General-purpose; default | Mid-range across all parameters |
-| **Earthenware** | Coarser textures, larger parts | Loosened overhang + bond tolerances |
+| Preset | Bead diameter | Max overhang | Min layer bond ratio | Density | Use for |
+|---|---|---|---|---|---|
+| **Porcelain** | 2.0 mm | 15° | 0.6 | 2.4 g/cm³ | Fine, smooth surfaces, small parts |
+| **Stoneware** (default) | 3.0 mm | 20° | 0.5 | 2.2 g/cm³ | General purpose |
+| **Earthenware** | 5.0 mm | 25° | 0.4 | 1.8 g/cm³ | Coarse textures, large parts |
 
-For exact preset values, see `Models/ClayPresets.cs` in the code repo.
+Choose **Custom** to keep your own values; a preset overwrites them when you select it.
+
+What each field does today:
+
+- **Bead diameter** sets the wall thickness, the base-infill spacing (1.5 × bead), the bracing overlap and the Preview Clay bead. Layer height must not exceed it.
+- **Max overhang** drives the **Clay** heatmap in [Analyze](04-analyze): red at 1.5 × this angle.
+- **Min layer bond ratio** and **density** are stored with the preset but nothing in the current pipeline reads them.
+- The preset also picks the Preview Clay render material (colour, roughness; Porcelain gets a little subsurface scattering for its translucency).
 
 > 📷 _Three side-by-side photos of test prints in each clay type, showing the surface-finish difference._
 
@@ -24,9 +31,9 @@ Water content is recorded as **% of dry clay mass, additive**:
 6% water = 60 g water per 1 kg dry clay
 ```
 
-This matches standard pottery practice. **Not** weight-percent of the wet mix (which would be 6% / (100% + 6%) ≈ 5.66%). The convention is consistent across the lab's mix recipes and the plugin's `WaterPercent` field.
+This matches standard pottery practice. **Not** weight-percent of the wet mix (which would be 6% / (100% + 6%) ≈ 5.66%). The lab's mix recipes and the plugin's **Water %** field (Settings → Clay Material) both use it.
 
-> ⚠ The `WaterPercent` field is **recorded only** at this writing. The plugin does not yet adjust nozzle / feedrate / SPD recommendations based on water %. Downstream behavior wires in once the lab's [water % study](lab-studies#water-percent-study) produces a defensible curve.
+> ⚠ **Water %** is **recorded only**: it is saved with your settings but changes nothing in the toolpath, speeds or `S` value. That will follow once the [water % study](lab-studies#water-percent-study) gives a reliable curve.
 
 ## Shrinkage compensation
 
@@ -37,6 +44,8 @@ scale = 1 / (1 − pct / 100)
 ```
 
 So a 12% shrinkage compensation scales geometry up by ~13.6%.
+
+Turn it on in **Settings → Clay Material**: tick **Enable shrinkage compensation** and enter the total shrinkage in % (0–25).
 
 ### Design choices
 

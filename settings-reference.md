@@ -14,7 +14,7 @@ Every field in the Settings dialog (panel → **SETTINGS**), in the dialog's own
 | Field | Unit / range | Default | What it does |
 |---|---|---|---|
 | **Preset** | Porcelain · Stoneware · Earthenware · Custom | Stoneware | Fills in bead diameter, max overhang, density and layer-bond ratio (table below). Choose **Custom** to keep your own values. |
-| **Bead diameter** | mm, 0.5–20 | 3.0 | Width of the extruded clay bead, about the nozzle diameter. Sets the wall thickness of a spiral part, the base-infill spacing, the bracing overlap and the Preview Clay bead size. **Layer height must not exceed it.** |
+| **Bead diameter** | mm, 0.5–20 | 3.0 | Width of the extruded clay bead, about the nozzle diameter. Sets the wall thickness of a spiral part, the base-infill spacing (1.5 × bead), the bracing overlap and the Preview Clay bead size. **Layer height must not exceed it.** |
 | **Max overhang angle** | °, 1–60 | 20 | How far from vertical the wet clay can lean without sagging. Drives the **Clay** heatmap ([Analyze](04-analyze)). |
 | **Material density** | g/cm³, 0.5–5 | 2.2 | Clay-mix density. Informational for now. |
 | **Water % added** | % of dry mass, 0–30 | 0 | Mix recipe, additive: 6 % = 60 g of water per 1 kg of dry clay. **Recorded only** for now; see [Materials](materials). |

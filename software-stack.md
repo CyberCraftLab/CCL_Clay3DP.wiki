@@ -15,7 +15,7 @@ flowchart LR
 The user's modeling environment. CCL_Clay3DP is a Rhino 8 plugin (`.dll`); it shows up as a dockable panel inside Rhino, takes a Brep / mesh from the active document, and bakes its output (toolpath, skirt, build-volume box) back into Rhino layers under `3DP::*`.
 
 - **Required version:** Rhino 8 (uses RhinoCommon 8.x and Eto.Forms)
-- **Platform:** Windows only — see [Install](install#macos--not-currently-supported) for the macOS plan
+- **Platform:** Windows only — see [Install](install#macos-not-currently-supported) for the macOS plan
 
 ## Layer 2 — CCL_Clay3DP plugin
 

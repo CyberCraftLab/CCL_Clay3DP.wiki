@@ -12,7 +12,7 @@ Before you load the program:
 |---|---|
 | **Clay loaded** | Ram is full or topped up; no air pockets; nozzle wiped |
 | **Build plate clean** | Previous skirt + part removed; surface flat and dry |
-| **Nozzle aligned** | TCP matches the program's tool (T10 / T11 / T12) |
+| **Nozzle matches** | The mounted nozzle is the one in the program's `T<n> M6` line (T10 / T11 / T12) |
 | **Ratio pot at 1** | Front-panel auger/ram ratio confirmed at `1` (the calibrated position — see [Calibration](calibration)) |
 | **Cell clear** | No tools or fingers in the work envelope; door / fence in place |
 | **E-stop tested** | Quick test of the E-stop response time |
@@ -22,8 +22,8 @@ Before you load the program:
 The lab's transfer mechanism (USB stick or shared folder) puts the `.nc` file onto the controller's drive. From the controller HMI:
 
 1. Navigate to the program location.
-2. Open the program — verify the filename matches what RoboDK generated (no silent renames).
-3. Step through the first few lines on the HMI to confirm the post-processed output is what you expect.
+2. Open the program and check the filename matches what RoboDK generated (e.g. `3DP_T10_F30_S250_LH15.nc`).
+3. Look at the first lines on the HMI: `T<n> M6` must match the mounted nozzle and `S<n>` must match your spindle speed. See the [checklist](06-post-process#3-read-the-file-before-you-print).
 
 > 📷 _Controller HMI showing the program loaded, with the first few lines of G-code visible._
 
@@ -31,7 +31,7 @@ The lab's transfer mechanism (USB stick or shared folder) puts the `.nc` file on
 
 For any part you haven't run before, do a **dry run with the extruder off** first:
 
-1. Manually set SPD to `0` on the controller (or use the lab's "extruder disable" toggle).
+1. Disable the extruder at its control unit, or leave the ram empty. Don't edit the `.nc` to do it: the program must stay exactly as generated.
 2. Run the program.
 3. Watch the robot motion — does it match the RoboDK simulation?
 4. Confirm no collision, no wrist limit hit, no unexpected reorientation.
@@ -60,14 +60,14 @@ If the dry run is clean, run again with the extruder enabled.
 
 ## Safety conventions
 
-- The plugin always emits `S1` at the end of every path (extruder off — true zero flow). Never override this manually in the `.nc` file.
-- Slow Z plunge / retract at `F600`. Never increase this — fast Z motion in clay tears the layer below.
-- See [G-code conventions](gcode-conventions) for the full list of lab-mandated post-processor outputs.
+- Every print pass ends with `S1` (extruder off, true zero flow). Never change it in the `.nc` file.
+- Approach and retract should run at 10 mm/s (`F600`); fast vertical moves tear the layer below. The speed comes from `Robot.TravelSpeed`, so check it in the `.nc` before the run. See [G-code conventions](gcode-conventions#approach-and-retract-slow).
+- [G-code conventions](gcode-conventions) has the full list.
 
 ## After the run
 
 1. Note any issues in the lab log — geometry, settings, observed defects, photos.
 2. If running a [lab study](lab-studies), file the result there.
-3. Document any G-code surprises (unexpected dwells, missed tool changes) for follow-up — issues with the post-processor go in [Contributing](contributing).
+3. Report G-code surprises (unexpected dwells, missing tool change, wrong `S` timing) as a [GitHub issue](https://github.com/CyberCraftLab/CCL_Clay3DP/issues) with the `.nc` attached. See [Contributing](contributing#reporting-issues).
 
 End of pipeline.
