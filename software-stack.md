@@ -1,6 +1,6 @@
 # Software stack
 
-CCL_Clay3DP is one piece of a four-layer stack. This page documents how the layers fit together and where each is responsible.
+CCL_Clay3DP is one piece of a five-layer stack. This page documents how the layers fit together and where each is responsible.
 
 ```mermaid
 flowchart LR
@@ -23,32 +23,35 @@ The C# plugin in this repository. Responsibilities:
 
 - Pick geometry, slice it (Spiral or Layer mode)
 - Compute frames (positions + normals) along the toolpath
-- Run the printability analyzer (overhang, layer bond, wrist velocity)
+- Run the printability analyzer (clay overhang and robot wrist speed, shown as heatmaps)
 - Bake everything back to Rhino layers
 - Hand the frames + station settings off to RoboDK via a Python subprocess
 
 Internal architecture is documented exhaustively in [`ARCHITECTURE.md`](https://github.com/CyberCraftLab/CCL_Clay3DP/blob/main/ARCHITECTURE.md) at the code repo root. The dependency direction is: **UI → Settings → Analysis → RoboDK → Core → Models** (Models is the leaf, has no deps).
 
-> 📷 _Screenshot of the docked panel inside Rhino, with a part selected and toolpath visible._
+![The panel docked in Rhino with a sliced part](uploads/screenshots/rhino-window-panel.jpg)
 
 ## Layer 3 — RoboDK
 
-Robot simulation and program-generation environment. CCL_Clay3DP launches RoboDK (or attaches to a running instance) via the Python API, loads the bundled `3DP_v0.4.rdk` station, adds the plugin's curve as a Curve Follow object under `BasePlate02`, binds it to the `3DP_Template` machining project, and triggers program regeneration.
+Robot simulation and program-generation environment. CCL_Clay3DP starts RoboDK (or uses the running copy) through RoboDK's Python API, reloads the bundled `3DP_v0.4.rdk` station, adds the toolpath as a curve under `BasePlate02`, binds it to the `3DP_Template` curve-follow project and lets RoboDK build the robot program. You simulate it and generate the `.nc` file in RoboDK. See [5. Send](05-send) and [6. Post-process](06-post-process).
 
-- **Required version:** 6.0.x (the bundled `layout6.0.1.ini` is version-pinned; older / newer RoboDK still works, the layout file just gets ignored)
-- **Required Python install:** `C:\RoboDK\Python` with the RoboDK Python API
-- **Required station setup:** see [CCL-ALTAR-01](ccl-altar-01) for the named-frame contract
+- **Version:** developed against RoboDK 6.0.x. The bundled `layout6.0.1.ini` only stores the window layout; other versions ignore it.
+- **Python:** the plugin uses RoboDK's own Python, `C:\RoboDK\Python-Embedded\python.exe`, with the API in `C:\RoboDK\Python`. No separate Python install is needed. Other paths can be set in `settings.json` ([Settings reference](settings-reference)).
+- **Station:** the plugin looks items up by name, see [CCL-ALTAR-01](ccl-altar-01#items-the-plugin-looks-up)
 
-> 📷 _RoboDK window showing the loaded station with a generated program in the tree._
+![RoboDK with the CCL station and a generated program](uploads/screenshots/robodk-after-send.jpg)
 
 ## Layer 4 — KUKA CNC ISG post processor
 
-The custom post processor — `KUKA_CNC_2_1_ISG_CCL_3DP_WIP_MS_S_INT_HSC_WAIT_S_DELAY.py` — converts RoboDK's tool path into KUKA CNC ISG G-code with the lab's specific extensions:
+The custom post processor, `KUKA_CNC_2_1_ISG_CCL_3DP_WIP_MS_S_INT_HSC_WAIT_S_DELAY.py`, turns the RoboDK program into KUKA CNC ISG G-code with the lab's extensions:
 
-- `#HSC` BSPLINE smoothing for continuous tool motion (no path stops at frame boundaries)
-- `T<N> M6` tool-change per reference frame (T10/T11/T12)
-- Extruder lead compensation (timing offset between motion and SPD command)
-- `G4 X<seconds>` dwell (note: RoboDK's input is `G4 P<ms>` — the post divides by 1000)
+- `#HSC` BSPLINE smoothing for continuous motion (no stops between points)
+- `T<N> M6` tool change from the reference frame (T10/T11/T12)
+- Extruder-off lead: `S1` is issued 0.25 s of travel before the path ends, because clay keeps flowing after the command
+- Retract lookahead for imported G-code with several print passes
+- `G4 X<seconds>` dwell (RoboDK pauses are in ms; the post converts them to seconds)
+
+The CCL station's robot is already set to this post, so RoboDK uses it automatically. Details and an annotated example are on [6. Post-process](06-post-process).
 
 The post is bundled with the plugin's release bundle and lives in the `PostProcessor/` subfolder of the code repo. Install per [Install — step 3](install#3-install-the-kuka-post-processor-in-robodk).
 

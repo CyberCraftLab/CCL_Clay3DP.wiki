@@ -17,7 +17,7 @@
 - [3. Slice](03-slice)
 - [4. Analyze](04-analyze)
 - [5. Send to RoboDK](05-send)
-- [6. Post-process to KUKA](06-post-process)
+- [6. Simulate + post-process](06-post-process)
 - [7. Run on the robot](07-run)
 
 ### Reference
