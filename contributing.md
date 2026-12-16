@@ -113,7 +113,7 @@ The wiki lives at `https://github.com/CyberCraftLab/CCL_Clay3DP/wiki/` and is ba
 - **Web UI** — edit any page directly on GitHub. Saves to a single `Update <page>` commit.
 - **Local clone** — `git clone <wiki-url>.wiki.git`, edit markdown files, commit + push. Better for batch changes or when adding multiple linked pages.
 
-The sidebar (`_sidebar.md`) controls the persistent left rail; update it when you add a new top-level page.
+The sidebar (`_Sidebar.md`, capital S: GitHub ignores other spellings) controls the persistent left rail; update it when you add a new top-level page.
 
 Mermaid renders natively. Image attachments live under `uploads/` (drag-and-drop in the web editor or commit them directly to the wiki repo).
 
