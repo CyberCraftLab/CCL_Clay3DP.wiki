@@ -28,13 +28,13 @@ The StoneFlower controller has two pots and an SPD signal input the plugin drive
 | **Speed pot (A7)** | hardware-specific | Sets baseline speed |
 | **SPD signal** | 0–1023 | Plugin-driven extrusion rate (S-value in G-code) |
 
-> ⚠ **Lab convention: ratio pot stays at `1`.** The calibration data on this wiki ([Calibration](hardware/calibration)) was measured at ratio 1. Other positions are valid but uncharacterized — flag any change in the lab study log.
+> ⚠ **Lab convention: ratio pot stays at `1`.** The calibration data on this wiki ([Calibration](calibration)) was measured at ratio 1. Other positions are valid but uncharacterized — flag any change in the lab study log.
 
 > 📷 _Close-up of the StoneFlower front panel showing both pots labeled and the ratio pot indicator at "1"._
 
 ## Firmware caveat
 
-The StoneFlower v4 firmware (`control_v4_SPI_HighPower.ino`, March 2020) is publicly documented and treats the STP input as an **enable gate** — the actual extrusion rate is set by the front-panel pots, not by pulse counting. **The CCL unit does NOT run that firmware** — a flash dump showed something different, not yet reverse-engineered. If you're tuning extrusion behavior, treat the SPD→flow relationship as empirical, not theoretical, and rely on the [calibration curve](hardware/calibration) measured on this specific unit.
+The StoneFlower v4 firmware (`control_v4_SPI_HighPower.ino`, March 2020) is publicly documented and treats the STP input as an **enable gate** — the actual extrusion rate is set by the front-panel pots, not by pulse counting. **The CCL unit does NOT run that firmware** — a flash dump showed something different, not yet reverse-engineered. If you're tuning extrusion behavior, treat the SPD→flow relationship as empirical, not theoretical, and rely on the [calibration curve](calibration) measured on this specific unit.
 
 ## In the plugin
 
@@ -42,4 +42,4 @@ The StoneFlower v4 firmware (`control_v4_SPI_HighPower.ino`, March 2020) is publ
 - **`S1`** is the convention for *extruder off* (idle / true zero flow), per the dead-zone in the calibration curve. See [G-code conventions](gcode-conventions).
 - The plugin does not write to `M92` — that's a one-time KUKA-side firmware setup.
 
-See also: [Calibration](hardware/calibration) for the empirical SPD→RPM curve and the workflow to recalibrate after firmware or hardware changes.
+See also: [Calibration](calibration) for the empirical SPD→RPM curve and the workflow to recalibrate after firmware or hardware changes.

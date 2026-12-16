@@ -1,79 +1,106 @@
 # Settings reference
 
-Every field in the Settings dialog. Grouped by the dialog's three columns. Values persist to `%APPDATA%\CCL_Clay3DP\settings.json`; the schema mirrors `Models/PipelineSettings.cs` in the code repo.
+Every field in the Settings dialog (panel → **SETTINGS**), in the dialog's own order. Hover over a label in the dialog for the same explanation as a tooltip.
 
-> 📷 _The Settings dialog open, all groups visible, used as the canonical screenshot for cross-reference._
+![The Settings dialog](uploads/screenshots/settings-dialog.png)
+
+- **Default** is the value on a fresh install. After that, the dialog shows your last saved values.
+- **JSON key** is the name in `settings.json` and in exported files. You only need it if you edit JSON by hand.
+
+---
 
 ## Clay Material
 
-| Field | Type | Default | Notes |
+| Field | Unit / range | Default | What it does |
 |---|---|---|---|
-| `PresetName` | string | `Stoneware` | One of `Porcelain` / `Stoneware` / `Earthenware`. Selecting a preset overwrites bead diameter, max overhang, bond ratio, density. Custom is implicit when any preset value is overridden. |
-| `BeadDiameter` | mm | 2.5 | Diameter of the deposited clay bead. Sets the heatmap reference and the Preview Clay Model tube radius. **Layer height must be ≤ this value** — see [Pipeline 3](pipeline/03-slice). |
-| `MaxOverhangAngle` | degrees | varies by preset | Cap on overhang at which the Clay heatmap channel scores 1.0. |
-| `MinLayerBondRatio` | 0–1 | varies by preset | Minimum acceptable layer-to-layer overlap ratio. Below this, Clay channel scores 1.0. |
-| `MaterialDensity` | g/cm³ | varies by preset | Reference for nozzle / feedrate calculations (currently informational). |
-| `WaterPercent` | % of dry mass | varies | Lab's mix recipe — additive % (6% = 60 g water per 1 kg dry clay). Recorded only; downstream effect deferred until the lab's 6/8/10/12% experiments produce a curve. See [Materials](materials). |
-| `EnableShrinkageCompensation` | bool | false | When on, the slice pipeline scales input geometry to compensate for total drying + firing shrinkage. |
-| `ShrinkagePercent` | % | 0 (range 0–25) | Total drying-plus-firing shrinkage. Scale factor applied is `1 / (1 − pct/100)` about the part footprint centroid on Z = 0. |
+| **Preset** | Porcelain · Stoneware · Earthenware · Custom | Stoneware | Fills in bead diameter, max overhang, density and layer-bond ratio (table below). Choose **Custom** to keep your own values. |
+| **Bead diameter** | mm, 0.5–20 | 3.0 | Width of the extruded clay bead, about the nozzle diameter. Sets the wall thickness of a spiral part, the base-infill spacing, the bracing overlap and the Preview Clay bead size. **Layer height must not exceed it.** |
+| **Max overhang angle** | °, 1–60 | 20 | How far from vertical the wet clay can lean without sagging. Drives the **Clay** heatmap ([Analyze](04-analyze)). |
+| **Material density** | g/cm³, 0.5–5 | 2.2 | Clay-mix density. Informational for now. |
+| **Water % added** | % of dry mass, 0–30 | 0 | Mix recipe, additive: 6 % = 60 g of water per 1 kg of dry clay. **Recorded only** for now; see [Materials](materials). |
+| **Enable shrinkage compensation** | on / off | off | Scales the part up before slicing so that the fired part matches the model |
+| **Total shrinkage %** | %, 0–25 | 0 | Combined drying + firing shrinkage. Scale factor `1 / (1 − % / 100)`, about the footprint centre on Z = 0. Stoneware is typically 10–13 %. |
 
-## Build Volume
+Preset values:
 
-| Field | Type | Default | Notes |
+| Preset | Bead Ø | Max overhang | Density | Min layer-bond ratio* |
+|---|---|---|---|---|
+| Porcelain | 2.0 mm | 15° | 2.4 g/cm³ | 0.6 |
+| Stoneware | 3.0 mm | 20° | 2.2 g/cm³ | 0.5 |
+| Earthenware | 5.0 mm | 25° | 1.8 g/cm³ | 0.4 |
+
+\* The layer-bond ratio is set by the preset but is no longer shown in the dialog.
+
+The panel's **PORCELAIN / STONEWARE / EARTHENWARE** chips apply the same presets without opening the dialog.
+
+JSON keys (`Clay.*`): `PresetName`, `BeadDiameter`, `MaxOverhangAngle`, `MaterialDensity`, `WaterPercent`, `EnableShrinkageCompensation`, `ShrinkagePercent`, `MinLayerBondRatio`.
+
+## Build Volume (mm)
+
+| Field | Unit / range | Default | What it does |
 |---|---|---|---|
-| `Width` | mm | 400 | X dimension of the cell envelope. Centered on world origin. |
-| `Depth` | mm | 400 | Y dimension. Centered on world origin. |
-| `Height` | mm | 1000 | Z dimension. Starts at the build plate (Z=0). |
+| **Width (X)** | mm, 1–5000 | 400 | X size of the printable envelope, centred on the origin (±Width/2) |
+| **Depth (Y)** | mm, 1–5000 | 400 | Y size, centred on the origin (±Depth/2) |
+| **Height (Z)** | mm, 1–5000 | 1000 | From the build plate (Z = 0) up |
 
-The pipeline accesses computed `XMin / XMax / YMin / YMax` properties under the hood (= ±Width/2, ±Depth/2). `JsonIgnore`d, not persisted.
+Shown as the wireframe box on `3DP::Build Volume`. The part and the toolpath are checked against it; see [Slice → Safety checks](03-slice#safety-checks). Set it to what the robot can actually reach on the cell ([CCL-ALTAR-01](ccl-altar-01)).
 
-Pre-1.2 settings.json (which had explicit XMin/XMax/YMin/YMax) migrate automatically on first load — Width = old (XMax − XMin), Depth = old (YMax − YMin).
+JSON keys (`BuildVolume.*`): `Width`, `Depth`, `Height`. Settings files from before 1.2 (with `XMin`/`XMax`/`YMin`/`YMax`) are converted automatically.
 
 ## Tool / Nozzle
 
-| Field | Type | Default | Notes |
+| Field | Values | Default | What it does |
 |---|---|---|---|
-| `NozzleTool` | string | `T11` | One of `T10`, `T11`, `T12` — the RoboDK reference frame for the active nozzle. Sets the tool change in the post-processed output. Currently the only Tool group field; nozzle-parameter expansion (sizes, behaviors per nozzle) is tracked as #12. |
+| **Nozzle tool** | T10 · T11 · T12 | T10 | Which calibrated nozzle frame of the RoboDK station the program uses. The post-processor writes the matching `T<n> M6` tool change. **It must match the nozzle physically mounted.** |
+
+Per-nozzle parameters (diameter, recommended speeds) are planned in [issue #12](https://github.com/CyberCraftLab/CCL_Clay3DP/issues/12).
+
+JSON key: `Robot.NozzleTool`.
 
 ## Toolpath
 
-| Field | Type | Default | Notes |
+| Field | Unit / range | Default | What it does |
 |---|---|---|---|
-| `SpiralSlice` | bool | true | True = Spiral mode (vase, continuous spiral). False = Layer mode. |
-| `OuterWallBracing` | bool | false | Layer mode only. Adds a bracing rib per layer (zigzag by default, or sinusoidal — see `SinusoidalBracing`). Wall-contact points kiss the outer-wall bead by half a bead width ("french kiss" overlap, Issue #11). **Requires ruled geometry**. |
-| `BracingContactPoints` | int | 60 | Layer + Bracing only. Number of times the bracing toolpath touches the outer wall per layer — countable by eye in the viewport. Range 4..500. Decoupled from `FramesPerLayer` (Issue #11) so bracing density is independent of toolpath sampling. |
-| `SinusoidalBracing` | bool | false | Layer + Bracing only. When true, the rib is a smooth cosine wave instead of a triangle-wave zigzag. Same contact-point count; gentler on robot accel/decel because there are no corner reversals. |
-| `SpiralFollowsCurveNormal` | bool | false | Spiral mode only. Banks the build plate to follow the surface normal. Off by default; warns when enabled. |
-| `LayerHeight` | mm | 1.8 | Z step between contours. **Must be ≤ BeadDiameter** — slice rejects otherwise. |
-| `FramesPerLayer` | int | varies | Number of robot frames generated per contour. Higher = smoother + slower. |
-| `StartAngle` | degrees | 0 | Where on the contour the spiral starts (Spiral mode) or the seam lands (Layer mode). |
-| `DirectionCCW` | bool | true | Spiral / layer direction. |
+| **Enable base (multi-layer raft)** | on / off | off | Prints a raft under the part: per layer, a contour plus ±45° cross-hatch infill. See [Slice → Base raft](03-slice#base-raft-optional). |
+| **Base layer count** | 2–10 | 3 | Number of raft layers. More layers grip better but use more clay and time. |
+| **Spiral Slice (off = Layer Slice)** | on / off | on | **On:** one continuous spiral (vase mode). **Off:** discrete flat layers. Same as the panel's **SPIRAL / LAYER SLICE** switch. |
+| **Outer Wall Bracing (Layer Slice only)** | on / off | off | Adds a bracing rib inside the wall on every layer. **Ruled geometry only.** See [Slice → Outer Wall Bracing](03-slice#outer-wall-bracing). |
+| **Bracing contact points** | 4–500 | 60 | How many times per layer the rib touches the outer wall. Independent of frame spacing. |
+| **Sinusoidal bracing (off = zigzag)** | on / off | off | Smooth cosine-wave rib instead of a sharp zigzag. Gentler on the robot. |
+| **Spiral follows curve normal (Spiral Slice only)** | on / off | off | Tilts the nozzle to follow the surface normal instead of staying vertical. Experimental; shows a warning when switched on. |
+| **Layer height** | mm, 0.1–50 | 4.0 ⚠ | Vertical step between layers (per turn in spiral mode). **Must be ≤ bead diameter.** Usually 0.5–1.0 × the bead. ⚠ The fresh-install default (4.0) is larger than the default bead (3.0), so lower it before your first slice. |
+| **Direction** | CCW · CW | CCW | Direction the robot travels around the part |
+| **Frame spacing** | mm, 0.1–50 | 10.0 | Distance along the path between robot frames, for the spiral, skirt and raft. Smaller values give smoother curves and a longer program. 1–2 mm is typical for curved parts. |
+
+JSON keys: `Base.EnableBase`, `Base.LayerCount`, and `Helix.*`: `SpiralSlice`, `OuterWallBracing`, `BracingContactPoints`, `SinusoidalBracing`, `SpiralFollowsCurveNormal`, `LayerHeight`, `DirectionCCW`, `FrameSpacingMm`. `Helix.StartAngle` (the spiral start angle, degrees from +X, default 0) still works but is only editable in JSON. Files from before 1.3 that contain `FramesPerLayer` are **not converted**: that key is ignored, and frame spacing falls back to 10 mm. Set it again after upgrading.
 
 ## Robot / Extruder
 
-| Field | Type | Default | Notes |
+| Field | Unit / range | Default | What it does |
 |---|---|---|---|
-| `FeedRate` | mm/s | varies | Operation speed along the toolpath. Maps to RoboDK `SpeedOperation`. |
-| `TravelSpeed` | mm/s | varies | Approach / retract speed. Maps to RoboDK `SpeedRapid`. |
-| `MaxWristAngularVelocity` | rad/s | varies | Cap for the Robot heatmap channel. Above this, frames score 1.0. |
-| `SpindleSpeed` | int (S-value) | varies | Extruder SPD command emitted at start of each path. See [Calibration](hardware/calibration) for SPD→flow. |
-| `RoboDKExecutablePath` | path | (empty) | Where RoboDK is installed. First-run prompts you to set this. |
-| `RoboDKStationTemplatePath` | path | (empty) | Path to the bundled `3DP_v0.4.rdk` station. First-run prompts. |
-| `RoboDKProjectName` | string | `CCL_Clay3DP` | Display name for the loaded RoboDK project. Cosmetic. |
+| **Feed rate** | mm/s, 1–500 | 100 | Nozzle speed along the toolpath while printing. It becomes RoboDK's operation speed and drives the **Robot** heatmap. For clay, 30–45 mm/s is the extruder's sweet spot ([Extruder](extruder)). |
+| **Max wrist vel.** | °/s, 1–360 | 90 | Wrist-rotation limit for the **Robot** heatmap. Match it to the KUKA's joint limits. |
+| **Spindle speed (S value)** | 0–9999 | 500 | The raw `S` value sent to the extruder when printing starts. On CCL-ALTAR-01 (ratio pot = 1): **RPM = 0.386 · S + 14.94** for S ≥ 50. Sweet spot: S = 116–428 (1–3 rot/s). See [Calibration](calibration). |
+| **RoboDK executable** | path | `C:\RoboDK\bin\RoboDK.exe` | Where RoboDK is installed. **…** opens a file picker. |
+| **Station template** | path | (empty) | The RoboDK station to load, normally `robodk_station\3DP_v0.4.rdk` from the release bundle. **Must be set before Send.** |
+| **Project name** | text | `3DP` | Name for the RoboDK project. It also appears in the generated program and file names. |
 
-## Base (multi-layer raft)
+Not in the dialog (JSON only):
 
-| Field | Type | Default | Notes |
-|---|---|---|---|
-| `EnableBase` | bool | false | When on, prepends N flat layer contours below the part. The part body shifts up by `N × LayerHeight`. |
-| `LayerCount` | int | 0 | How many base layers. |
+| JSON key | Default | What it does |
+|---|---|---|
+| `Robot.TravelSpeed` | 166.7 mm/s | Non-printing travel speed passed to RoboDK |
+| `Robot.RoboDKPythonExe` | `C:\RoboDK\Python-Embedded\python.exe` | The Python interpreter that drives RoboDK |
+| `Robot.RoboDKApiPath` | `C:\RoboDK\Python` | The RoboDK Python API |
 
-## Persistence
+---
+
+## Where settings are stored
 
 | What | Where |
 |---|---|
-| On-disk file | `%APPDATA%\CCL_Clay3DP\settings.json` |
-| Schema migration | Automatic via `[JsonExtensionData]` on `BuildVolumeSettings` (catches old XMin/XMax/YMin/YMax keys, computes Width/Depth at first Load) |
-| Import / Export | Settings dialog buttons round-trip to/from a user-chosen JSON file (does not modify the global persisted file until OK is clicked) |
+| Saved settings | `%APPDATA%\McNeel\Rhinoceros\8.0\Plug-ins\CCL_Clay3DP\settings.json`. Written when you click **OK**. |
+| Export / Import | **Export…** and **Import…** in the dialog write or read a `.json` file anywhere you choose. An import only fills the dialog; nothing is saved until **OK**. |
+| Old formats | The pre-1.2 build volume (`XMin`/`XMax`/…) is converted automatically. Unknown or removed keys (such as `FramesPerLayer`) are ignored, and those fields get their defaults. |
 
-For the schema-as-code, see `Models/PipelineSettings.cs` and the dependent classes (`ClayMaterialSettings`, `RobotSettings`, etc.) in the code repo.
+For the schema as code, see `Models/PipelineSettings.cs` and its classes (`ClayMaterialSettings`, `HelixParameters`, `RobotSettings`, `BuildVolumeSettings`, `BaseSettings`) in the code repo.

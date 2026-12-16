@@ -1,6 +1,6 @@
 # Materials
 
-This page documents the clay-side parameters: presets, water % convention, and shrinkage compensation. Hardware-side calibration (SPD→flow, ratio pot) lives on the [Calibration](hardware/calibration) page.
+This page documents the clay-side parameters: presets, water % convention, and shrinkage compensation. Hardware-side calibration (SPD→flow, ratio pot) lives on the [Calibration](calibration) page.
 
 ## Clay presets
 
@@ -60,7 +60,7 @@ The status line shows the applied scale, e.g. *"scaled +13.6% for 12.0% shrinkag
 
 ### Build-volume implications
 
-A scaled-up part may overflow the build volume even if the design-size part fits. The pre-slice build-volume check runs **after** shrinkage scaling, so the warning fires correctly. See [Pipeline 3 — Slice](pipeline/03-slice) for the gate.
+A scaled-up part may overflow the build volume even if the design-size part fits. The pre-slice build-volume check runs **after** shrinkage scaling, so the warning fires correctly. See [Pipeline 3 — Slice](03-slice) for the gate.
 
 ## Mix-recipe workflow (lab convention)
 

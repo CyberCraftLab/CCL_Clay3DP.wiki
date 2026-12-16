@@ -37,7 +37,7 @@ Robot simulation and program-generation environment. CCL_Clay3DP launches RoboDK
 
 - **Required version:** 6.0.x (the bundled `layout6.0.1.ini` is version-pinned; older / newer RoboDK still works, the layout file just gets ignored)
 - **Required Python install:** `C:\RoboDK\Python` with the RoboDK Python API
-- **Required station setup:** see [CCL-ALTAR-01](hardware/ccl-altar-01) for the named-frame contract
+- **Required station setup:** see [CCL-ALTAR-01](ccl-altar-01) for the named-frame contract
 
 > 📷 _RoboDK window showing the loaded station with a generated program in the tree._
 
@@ -56,4 +56,4 @@ The post is bundled with the plugin's release bundle and lives in the `PostProce
 
 The robot's actual controller. Receives the G-code program over the lab's transfer mechanism (USB stick or network share, depending on cell config) and runs it on the physical KUKA. The plugin doesn't talk to this layer directly — RoboDK + post-processor produce the file, and a human (or operator script) hand-loads it to the controller.
 
-See [Pipeline 7 — Run on the robot](pipeline/07-run) for the load-and-run workflow.
+See [Pipeline 7 — Run on the robot](07-run) for the load-and-run workflow.

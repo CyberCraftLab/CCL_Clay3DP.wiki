@@ -11,7 +11,7 @@ The **CCL-ALTAR-01** is the CyberCraft Lab's clay 3D printing cell. Everything i
 | **Robot** | KUKA KR 10 R1100-2 (10 kg payload, 1100 mm reach) |
 | **Controller** | KUKA CNC ISG 2.1 |
 | **End effector** | Robot-held build plate (`BasePlate02` in RoboDK) |
-| **Extruder** | Fixed StoneFlower BIG paste extruder — see [Extruder](hardware/extruder) |
+| **Extruder** | Fixed StoneFlower BIG paste extruder — see [Extruder](extruder) |
 | **Build volume** | 400 × 400 × 1000 mm (W × D × H), centered on world origin |
 | **Default nozzle** | 2.5 mm — see [Settings reference](settings-reference) for the full list |
 
@@ -36,7 +36,7 @@ If you rename any of these, the plugin will fail to find them at run time. The s
 
 ## Build volume
 
-The default 400 × 400 × 1000 mm envelope is set in **Settings → Build Volume**. The plugin draws a wireframe box on Rhino layer `3DP::Build Volume` so you can visually confirm a part fits before sending. See [Pipeline 3 — Slice](pipeline/03-slice) for the build-volume safety checks (pre-slice + post-slice).
+The default 400 × 400 × 1000 mm envelope is set in **Settings → Build Volume**. The plugin draws a wireframe box on Rhino layer `3DP::Build Volume` so you can visually confirm a part fits before sending. See [Pipeline 3 — Slice](03-slice) for the build-volume safety checks (pre-slice + post-slice).
 
 ## Adapting to your own cell
 

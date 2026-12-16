@@ -1,41 +1,44 @@
 # 1. Pick geometry
 
-The first step is to select a Brep, surface, or mesh in the active Rhino document. The plugin's `1. Slice` button (or the inline picker triggered by it) handles this — you don't pick separately.
+You don't pick in a separate step. Click **PICK GEOMETRY & SLICE** (panel step 01). Rhino asks you to *"Select geometry for spiral slicing"*, and the slice runs as soon as you click an object. If you **select the part first** and then press the button, it is used straight away.
 
-> 📷 _Rhino viewport with a Brep/mesh selected, and the CCL_Clay3DP panel docked on the right showing the workflow buttons unlocked._
+![A part selected in Rhino, ready to slice](uploads/screenshots/pick-geometry-selected.jpg)
 
-## What's accepted
+## What you can pick
 
-- **Brep** (NURBS solids, surfaces, polysurfaces) — sliced via `ContourSlicer.SliceBrep`
-- **Mesh** — sliced via `ContourSlicer.SliceMesh`
-- **Surface** — wrapped as a single-face Brep internally
+| Object | Notes |
+|---|---|
+| **Polysurface / solid (Brep)** | The normal case. Revolves, extrusions, lofts and boolean results all work. |
+| **Surface** | Treated as a one-face polysurface. An open-ended tube (like the vase above) is fine. |
+| **Mesh** | Imported STL/OBJ parts. They are sliced directly; no conversion is needed. |
 
-Whichever you pick must be **closed** at the layer heights you slice at — open surfaces produce open contours and the spiral interpolator can't close the loop.
+Pick **one** object. SubD, curves, points and blocks are not accepted; convert a SubD with `_ToNURBS` or `_ToMesh` first.
 
-## Auto-translate to origin
+## Model it so it prints
 
-When you click Slice, the plugin moves the selected geometry so its **bbox bottom-center sits on world origin (0, 0, 0)**. This matches the commercial-slicer convention (PrusaSlicer, Cura, etc.) and ensures the toolpath, skirt, build-volume preview, and Print Position marker all share the same frame of reference.
+The slicer cuts your part with horizontal planes, one per layer. Each cut must give **one closed loop**:
 
-- The move is **on the actual selected object** — not a hidden copy. You'll see your part jump in the Rhino viewport.
-- The move is **undoable with `Ctrl+Z`**.
-- Subsequent slices on the same object are no-ops (it's already at origin).
-- The status line reports the distance moved, e.g. *"Geometry translated 31.8 mm to origin for printing."*
+- **The wall must be closed around the Z axis** at every height. Open sheets or gaps give open contours, and the spiral can't close the loop.
+- **No overhanging islands.** Every layer has to sit on the one below. Use [Analyze](04-analyze) to check how steep your overhangs are.
+- **One wall, not two.** For spiral (vase) mode, model the *outer* surface of the pot, not a thick solid with an inner wall. The toolpath follows the outer contour, and the bead diameter gives the wall its thickness.
+- **Flat bottom on the build plate.** The lowest point of the part becomes Z = 0.
+- **Units: millimetres.** All settings are in mm.
 
-> 📷 _Before/after split-screen of a part being auto-translated to origin._
+## The part moves to the origin
 
-## Gates that fire on Pick → Slice
+When the slice starts, the plugin **moves your selected object** so that the centre of its bounding-box footprint sits on the world origin (0, 0, 0). This is the same convention as PrusaSlicer or Cura: the toolpath, skirt, build-volume box and print-position marker all share one reference point, and that point is the centre of the build plate on the robot.
 
-Before the slice runs, two checks run on the picked geometry:
+- It moves **your actual object**, not a copy, so you see the part jump in the viewport.
+- The console reports the distance, for example *"Geometry translated 72.1 mm to origin for printing"*.
+- **`Ctrl+Z` undoes the move.**
+- Slicing the same object again doesn't move it again (*"Geometry already at origin"*).
 
-1. **Layer height ≤ bead diameter.** If `LayerHeight > BeadDiameter` the slice is rejected with an explanatory popup. Clay can't span a vertical gap larger than itself.
-2. **Outer Wall Bracing requires ruled geometry.** If you've enabled Bracing in Layer mode but picked a free-form (organic) Brep, the slice is rejected. Bracing only behaves on cylinders, prisms, cones, and planar extrusions.
+![After Slice: the vase has moved to the origin inside the build-volume box, with the toolpath baked](uploads/screenshots/slice-result-window.jpg)
 
-> 📷 _The "layer height too large" popup, with the bead-diameter and layer-height values from settings shown._
+## Edit, and the slice follows
 
-## Geometry-change auto-rebuild
+After the first slice, the plugin watches the source object. If you **move, rotate or scale it** (including with the Gumball), the slice re-runs automatically. A continuous Gumball drag is merged into one re-slice about half a second after you let go.
 
-After the first slice, the plugin subscribes to Rhino's geometry-change event. If you transform the selected object (move, scale, rotate, gumball drag), the slice re-runs automatically. A 500 ms debounce coalesces a continuous gumball drag into one rebuild on release, so you get smooth interactive editing without the slice firing per-frame.
+The exception is **Layer slice with Outer Wall Bracing**. That mode asks questions on the command line, so after an edit you click **PICK GEOMETRY & SLICE** again yourself.
 
-The auto-rebuild is suppressed during the auto-translate above (recursion guard), and it falls back to "click Slice" when the user is in Layer + Bracing mode (because that mode prompts mid-slice for flip + offset).
-
-Next: [2. Open Settings](pipeline/02-settings).
+Next: [2. Review Settings](02-settings).

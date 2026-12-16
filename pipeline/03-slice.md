@@ -1,54 +1,107 @@
 # 3. Slice
 
-Click `1. Slice` in the panel. The plugin picks the geometry (if not already selected), runs the slice pipeline, and bakes the output into Rhino layers under `3DP::*`.
+Click **PICK GEOMETRY & SLICE** (panel step 01) and pick your part. The plugin then:
 
-> 📷 _Rhino viewport after Slice: a part with the spiral toolpath baked, skirt loop visible at the base, build-volume box wireframed around it._
+1. runs the [safety checks](#safety-checks),
+2. moves the part to the origin ([details](01-pick-geometry#the-part-moves-to-the-origin)),
+3. applies shrinkage compensation, if enabled,
+4. cuts the part into horizontal contours, one per layer height,
+5. turns them into a robot toolpath (spiral or layers), with a skirt in front,
+6. bakes everything into Rhino layers under **`3DP::`**.
+
+The console shows each stage and ends with the frame count, for example *"frames 20915 · issues 0"*. The rail marks **01** done and moves you on to **02 Analyze**.
+
+![The vase after a spiral slice: toolpath inside the build-volume box, panel showing the step done](uploads/screenshots/slice-result-window.jpg)
+
+## Spiral slice (vase mode)
+
+The default mode. The robot prints **one continuous spiral** that climbs the layer height in every turn, so there is no layer seam and no Z-hop. Use it for vases, pots, cylinders and any single-wall part.
+
+![Close-up of the spiral toolpath (red), skirt (blue) and print-position axes at the origin](uploads/screenshots/spiral-toolpath-closeup.jpg)
+
+With **Spiral follows curve normal** (Settings → Toolpath), the nozzle tilts to follow the surface instead of staying vertical. This is experimental: you get a warning when you switch it on, and you must check the wrist motion in [Analyze](04-analyze) (Robot channel) and in RoboDK.
+
+## Layer slice
+
+The robot prints **discrete flat layers**: one closed contour per layer, then a step up. Use it when you want structural bracing inside the wall.
+
+### Outer Wall Bracing
+
+With **Layer slice** plus **Outer Wall Bracing** (Settings → Toolpath), every layer gets an inner rib that zigzags between the outer wall and an inner offset line. That turns a single wall into a stiff, truss-like double wall. The robot prints **outer wall → bracing → next layer**.
+
+![Layer slice with zigzag bracing on a cylinder](uploads/screenshots/bracing-layer-perspective.jpg)
+
+Two settings shape the rib:
+
+- **Bracing contact points (4–500)**: how many times per layer the rib touches the outer wall. You can count them in the top view. The example below uses 24.
+- **Sinusoidal bracing**: off gives a sharp **zigzag**; on gives a smooth **cosine wave**. The sinusoidal rib has no sharp reversals, which is gentler on the robot.
+
+![Top view of one layer: zigzag bracing (left) and sinusoidal bracing (right), 24 contact points each. Grey: outer wall, cyan: bracing, blue: skirt.](uploads/screenshots/bracing-zigzag-vs-sinusoidal.jpg)
+
+*Top view of one layer: **zigzag** (left) and **sinusoidal** (right), 24 contact points each. Grey: outer wall. Cyan: bracing. Blue: skirt.*
+
+The contact points sit **half a bead width inside** the wall's centre line. The bracing bead therefore overlaps the outer-wall bead by half its width, which bonds the two firmly (the lab calls it the "french kiss" overlap).
+
+#### The two command-line questions
+
+When you slice in this mode, Rhino stops twice on the command line:
+
+1. **"Flip inward direction?"** Red arrows in the viewport show which side the rib will be built on. Press **Enter** (No) if the arrows point *into* the part, or answer **Yes** to flip them.
+2. **"Inward offset distance (mm)"** sets how far the rib reaches in from the wall. Press **Enter** to accept the default of 10 mm, or type a value.
+
+![The flip prompt with the red preview arrows](uploads/screenshots/bracing-flip-prompt.jpg)
+
+> **Bracing needs ruled geometry**: cylinders, prisms, cones and straight extrusions. Free-form parts (curved in two directions, like the vase) are refused, because the rib would twist from layer to layer.
+
+## The skirt (always on)
+
+Every print starts with a **skirt**: one loop on the build plate, 15 mm outside the part's footprint (the blue circle in the screenshots). It:
+
+- primes the extruder, so clay is flowing before the part starts,
+- shows you on the plate exactly where the part will land,
+- flows straight into the part with no lift in between. Skirt and part are sent to RoboDK as one continuous path.
+
+## Base raft (optional)
+
+Tick **Enable base (multi-layer raft)** in Settings → Toolpath to print a solid base under the part. It is 2–10 layers (default 3) of contour plus alternating ±45° cross-hatch infill, at a line spacing equal to the bead diameter. The part body is lifted by the raft height. Use it for vase-style parts that would otherwise have an open bottom, or a narrow footprint that needs more grip.
+
+## Shrinkage compensation (optional)
+
+Clay shrinks when it dries and again when it is fired. With **Enable shrinkage compensation** and a **Total shrinkage %** (Settings → Clay Material), the part is scaled up by `1 / (1 − % / 100)` before slicing, about the centre of its footprint. The fired part then comes out at the size you modelled. Stoneware is typically 10–13 %. See [Materials](materials).
 
 ## What gets baked
 
-| Layer | Content | Always baked? |
-|---|---|---|
-| `3DP::Spiral Toolpath` | Continuous spiral curve (Spiral mode) | Spiral mode only |
-| `3DP::Outer Toolpath` | Outer wall curve per layer (Layer mode) | Layer mode only |
-| `3DP::Bracing Toolpath` | Zigzag or sinusoidal rib per layer (see [Settings reference](settings-reference)) | Layer mode + Bracing |
-| `3DP::Skirt` | 15 mm outward-offset loop from the lowest contour | Always |
-| `3DP::Build Volume` | Wireframe box of the configured cell envelope | Always |
-| `3DP::Print Position` | RGB axis cross at world origin | Always |
+| Layer | Content |
+|---|---|
+| `3DP::Spiral Toolpath` | The continuous spiral (Spiral mode) |
+| `3DP::Spiral Points` | One point per robot frame (hidden helper) |
+| `3DP::Outer Toolpath` | One outer-wall loop per layer (Layer mode) |
+| `3DP::Bracing Toolpath` | The bracing rib per layer (Layer + Bracing) |
+| `3DP::Bracing Vectors`, `…Inner Points`, `…Outer Points` | Bracing construction helpers (hidden) |
+| `3DP::Base Contour`, `3DP::Base Infill` | The raft (if enabled) |
+| `3DP::Skirt` | The skirt loop |
+| `3DP::Build Volume` | A wireframe box showing the build volume |
+| `3DP::Print Position` | RGB axes at the origin: the centre of the build plate |
 
-> 📷 _Close-up of a sliced spiral with the layer striations visible._
+Everything under `3DP::` belongs to the plugin and is **cleared and rebuilt on every slice**. Don't model on these layers.
 
-## Slice modes
+## Safety checks
 
-- **Spiral Slice** — vase mode. One continuous spiral between horizontal contours; no Z-seam.
-- **Layer Slice** — discrete planar layer contours. With **Outer Wall Bracing** enabled, each layer also gets a structural rib anchored to an inward-offset projection. The rib is either a **zigzag** (sharp triangle wave, default) or a **sinusoidal cosine wave** (smoother robot motion, no corner reversals) — toggle in Settings. Wall-contact points sit half a bead width inboard of the contour centerline so the bracing bead's outer edge tangentially meets the outer-wall bead at the contour centerline ("french kiss" overlap — Issue #11) for solid structural bonding. Robot prints **outer wall → bracing → next layer**.
+The slice refuses, or warns about, physically impossible jobs:
 
-Bracing only runs on **ruled / extrudable** geometry (cylinders, prisms, cones, planar extrusions). Free-form Breps are rejected up front — the per-layer seam-align algorithm wanders on organic shapes and produces a twisted unprintable structure.
+**Layer height > bead diameter.** A layer taller than the bead cannot bond to the one below. The slice is cancelled before anything changes. Fix it in Settings.
 
-> 📷 _Side-by-side comparison: Spiral mode vs Layer + Bracing mode on the same cylinder, showing the different toolpath styles._
+![Layer height exceeds bead diameter popup](uploads/screenshots/popup-layer-height.png)
 
-## Build-volume safety
+**Part larger than the build volume.** Before slicing, the part (after the move to the origin and shrinkage scaling) is checked against **Build Volume**. The popup lists which walls it passes and by how much.
 
-Two checks fire on every slice:
+- **Cancel** stops here, and nothing is sliced.
+- **Continue anyway** slices so that you can inspect the result, but **Send to RoboDK stays blocked**.
 
-1. **Pre-slice** — geometry bbox vs configured build volume. If the part overflows, a cancellable popup asks whether to continue anyway. (Useful when you've turned shrinkage up and the scaled part briefly overflows but you know the print will still fit.)
-2. **Post-slice** — full toolpath bbox (skirt + base + part frames) vs build volume. If overflow is detected here, the plugin **arms an internal flag** that hard-blocks `3. Send to RoboDK`. You can still inspect the bake, but you can't send it.
+![Build volume exceeded popup](uploads/screenshots/popup-build-volume.png)
 
-> 📷 _Popup screenshot showing the post-slice "robot would crash" warning._
+**Toolpath larger than the build volume.** After slicing, the complete toolpath (skirt, base and part) is checked again. If it overflows, you get an information popup and **Send to RoboDK is blocked** until a later slice fits. Lower the shrinkage %, scale the part, or correct the build volume, then slice again.
 
-The block is released by re-slicing successfully — typically by lowering shrinkage %, moving the part, or expanding the build volume.
+**Bracing on free-form geometry.** Refused with a popup before anything changes (see [Outer Wall Bracing](#outer-wall-bracing)).
 
-## Skirt — always on
-
-Every part begins with a 15 mm outward skirt loop printed before the part itself, derived from the lowest contour. This:
-
-- Primes the extruder (initial feed of clay before the part starts)
-- Gives a visible alignment reference on the build plate
-- Closes the loop without a Z lift before transitioning into the part
-
-The skirt is concatenated with the part toolpath into a single curve sent to RoboDK — one approach at the start, one retract at the end, no intermediate Z lift.
-
-## Base layers (optional)
-
-If `Base → EnableBase` is on, the plugin prepends N flat layer contours below the part body — useful for parts with narrow footprints that need extra adhesion / mass at the build plate. The part geometry shifts up by `N × LayerHeight` so the part itself starts above the base.
-
-Next: [4. Analyze](pipeline/04-analyze).
+Next: [4. Analyze](04-analyze).

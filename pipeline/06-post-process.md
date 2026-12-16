@@ -42,6 +42,6 @@ If any of these are wrong, the post-processor file in `C:\RoboDK\Posts\` may be 
 
 ## Where the file goes
 
-By default RoboDK saves to a path it reports in the status bar (often `C:\Users\<user>\Documents\<station name>.nc` or similar). For the lab's transfer-to-controller workflow, copy to the lab USB stick or shared folder per [Pipeline 7 — Run](pipeline/07-run).
+By default RoboDK saves to a path it reports in the status bar (often `C:\Users\<user>\Documents\<station name>.nc` or similar). For the lab's transfer-to-controller workflow, copy to the lab USB stick or shared folder per [Pipeline 7 — Run](07-run).
 
-Next: [7. Run on the robot](pipeline/07-run).
+Next: [7. Run on the robot](07-run).

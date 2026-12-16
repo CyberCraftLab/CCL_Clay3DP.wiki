@@ -1,45 +1,59 @@
 # 4. Analyze
 
-Click `2. Analyze` in the panel. The plugin scores every frame in the sliced toolpath against printability metrics and recolors the geometry mesh as a **red / yellow / green heatmap** on layer `3DP::Heatmap`.
+After slicing, choose a channel under **02 Analyze** (**CLAY**, **ROBOT** or **BOTH**) and click **ANALYZE PRINTABILITY**. The plugin colours a copy of your part as a **green → yellow → red heatmap** on the layer `3DP::Heatmap`. Green prints easily; red is where trouble is likely. The rail marks **02** done.
 
-> 📷 _Rhino viewport with the Analyze heatmap visible — gradient from green (low risk) through yellow to red (high risk) across a part with overhangs._
+Analyze is a check, not a gate: Send to RoboDK works whether or not you analyze first. Use it before you spend robot time on a new shape.
 
-## Scoring channels
+![The same vase analysed with the Clay, Robot and Both channels](uploads/screenshots/heatmap-three-channels.jpg)
 
-The dialog asks which channel to render:
+*The demo vase with **Clay** (left), **Robot** (middle) and **Both** (right).*
 
-| Channel | Combines |
-|---|---|
-| **Clay** | Overhang angle (vs `MaxOverhangAngle`), layer bond ratio (vs `MinLayerBondRatio`) |
-| **Robot** | Wrist angular velocity (vs `MaxWristAngularVelocity`) |
-| **Both** | Worst-case across Clay + Robot per frame |
+## The three channels
 
-Each frame in the toolpath gets a 0–1 score. The score interpolates onto the geometry mesh's vertex colors so you see the risk distribution as a smooth heatmap rather than per-frame point colors.
+| Channel | What it measures | Turns red when… |
+|---|---|---|
+| **CLAY** | How far each part of the surface leans away from vertical (overhang) | the overhang approaches **1.5 ×** *Max overhang angle* |
+| **ROBOT** | How fast the robot wrist must rotate between neighbouring frames at the configured *Feed rate* | the wrist speed reaches *Max wrist vel.* |
+| **BOTH** | The worse of the two at every point | either of the above |
 
-> 📷 _Three-up comparison of the same part with Clay / Robot / Both channels selected, showing how each highlights different regions._
+How to read each channel:
 
-## Reading the colors
+- **Clay.** A perfectly vertical wall is fully green. The colour moves through yellow towards red as the wall leans out (or in). A wall leaning at exactly your *Max overhang angle* already shows **orange**, a deliberate early warning. In the example, the bulging belly and the flared neck of the vase are the risky zones.
+- **Robot.** Fully green while the wrist turns at up to **half** of *Max wrist vel.*, red at the limit. On a vertical spiral like the vase it stays green, because the tool keeps the same orientation. Expect colour with **Spiral follows curve normal** turned on, or on tight corners at high feed rates.
+- **Both.** Use it for a final go/no-go check.
 
-| Color | Means |
-|---|---|
-| 🟢 Green | Score ≤ 0.33 — well within the configured limits |
-| 🟡 Yellow | Score 0.33–0.66 — approaching limits, watch this region in simulation |
-| 🔴 Red | Score > 0.66 — at or beyond limits, expect print quality issues here |
+## Reading the colours
 
-The thresholds for "limits" come from your **Settings → Clay Material** and **Robot** values. Lower the bead diameter, tighten the overhang angle, or change the bond ratio and the heatmap responds — re-run Analyze after settings changes.
+| Colour | Means | What to do |
+|---|---|---|
+| 🟢 Green | Comfortably within limits | Nothing |
+| 🟡 Yellow | Getting close | Watch this region in the RoboDK simulation and during the first print |
+| 🟠 Orange / 🔴 Red | At or beyond the limit | Expect sagging (Clay) or jerky motion and wrist-limit stops (Robot). Change the geometry, slow down, or switch clay. |
 
-## Use cases
+The limits come from your Settings: **Clay Material → Max overhang angle**, and **Robot / Extruder → Max wrist vel.** and **Feed rate**. Change them and click **ANALYZE PRINTABILITY** again; the heatmap is not refreshed automatically.
 
-- **Pre-flight check** — surface where the print is likely to sag, delaminate, or twist the wrist before committing robot time.
-- **Iteration aid** — tweak material settings or geometry, re-slice + re-analyze, watch the heatmap improve.
-- **Communication** — show a non-CAD collaborator where a part will struggle, in the language of red/yellow/green.
+## Typical uses
 
-## Preview Clay Model (sidebar)
+- **Pre-flight check:** find where a print will sag or where the wrist will twist, before you commit robot time.
+- **Design loop:** change the geometry or material, slice, analyze, and watch the red zones shrink.
+- **Communication:** show a non-CAD collaborator where a part will struggle, in plain red/yellow/green.
 
-Separate from Analyze: the `Preview Clay Model` button pipes the toolpath as **mesh-bead tubes** at the configured bead diameter, with mesh-sphere joints at every vertex. Adds a PBR clay material per preset (Porcelain / Stoneware / Earthenware) so the rendered viewport shows what the printed clay will look like.
+The heatmap is an extra object on `3DP::Heatmap`. Hide that layer to see the toolpath again. It is cleared on the next slice.
 
-When layer height < bead diameter, the bead is squashed vertically; the preview renders an **area-conserved ellipse** (`W = D² / H`) rather than a circular cross-section, matching the physical reality of a flattened bead.
+## Preview Clay
 
-> 📷 _Preview Clay Model render in Rendered viewport, showing the PBR clay material on a multi-layer part._
+**PREVIEW CLAY** (bottom of the panel) is a visual check, separate from Analyze. It turns the toolpath into a 3D model of the printed beads, so you can see the finished part before printing:
 
-Next: [5. Send to RoboDK](pipeline/05-send).
+- every toolpath curve becomes a tube with the bead's cross-section, with rounded joints,
+- a clay-coloured render material for the active preset (Porcelain, Stoneware or Earthenware) is applied, so it reads as clay in **Rendered** display mode,
+- when the layer height is smaller than the bead, the bead is drawn squashed. Its cross-section is an area-conserving ellipse (width = D² / layer height), like a real flattened bead.
+
+Rhino first asks *"About to build the clay model preview from N toolpath curves… Continue?"* Dense parts can take a few seconds.
+
+![Preview Clay in Rendered mode: the vase as printed beads, with the skirt](uploads/screenshots/preview-clay-rendered.png)
+
+The preview goes on `3DP::Clay Model` and is cleared on the next slice.
+
+> **Tip:** Preview Clay uses only toolpath layers that are **visible**. If you have hidden `3DP::Spiral Toolpath` (for example to look at the heatmap), show it again first. Otherwise only the skirt is built.
+
+Next: [5. Send to RoboDK](05-send).

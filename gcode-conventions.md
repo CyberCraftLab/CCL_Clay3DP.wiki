@@ -11,7 +11,7 @@ Every path the plugin emits ends with `S1` (extruder off). Reasoning:
 - It's the canonical idle: *"the extruder is on, but commanded to its minimum, which corresponds to no clay flow."*
 - Treating "off" as `S1` rather than `S0` is conservative — even if the dead zone shifts slightly with hardware drift, S1 stays inside it.
 
-The post-processor emits `S1` automatically as the `CallPathFinish` event after the last frame of every path. **Don't override.** See [Calibration](hardware/calibration) for the SPD→flow data.
+The post-processor emits `S1` automatically as the `CallPathFinish` event after the last frame of every path. **Don't override.** See [Calibration](calibration) for the SPD→flow data.
 
 ## F600 for Z plunge / retract
 
@@ -85,4 +85,4 @@ Before transferring to the controller, scan the `.nc` for:
 
 > 📷 _Annotated excerpt of a generated .nc showing each marker and its purpose._
 
-Any deviation = something is wrong with the post-processor or its installation. See [Pipeline 6 — Post-process](pipeline/06-post-process) for the post setup.
+Any deviation = something is wrong with the post-processor or its installation. See [Pipeline 6 — Post-process](06-post-process) for the post setup.

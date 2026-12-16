@@ -43,4 +43,4 @@ The Python script's stdout / stderr is captured to `%TEMP%/ccl_clay3dp_<TIMESTAM
 
 For first-send issues specifically, see [Troubleshooting](install#troubleshooting) on the Install page.
 
-Next: [6. Post-process to KUKA](pipeline/06-post-process).
+Next: [6. Post-process to KUKA](06-post-process).

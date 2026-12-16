@@ -13,7 +13,7 @@ Before you load the program:
 | **Clay loaded** | Ram is full or topped up; no air pockets; nozzle wiped |
 | **Build plate clean** | Previous skirt + part removed; surface flat and dry |
 | **Nozzle aligned** | TCP matches the program's tool (T10 / T11 / T12) |
-| **Ratio pot at 1** | Front-panel auger/ram ratio confirmed at `1` (the calibrated position — see [Calibration](hardware/calibration)) |
+| **Ratio pot at 1** | Front-panel auger/ram ratio confirmed at `1` (the calibrated position — see [Calibration](calibration)) |
 | **Cell clear** | No tools or fingers in the work envelope; door / fence in place |
 | **E-stop tested** | Quick test of the E-stop response time |
 
@@ -53,8 +53,8 @@ If the dry run is clean, run again with the extruder enabled.
 ## During the print
 
 - **Watch for wobble.** If the tower starts oscillating, the speed is too high for the clay's water content. See [Materials](materials) for the water% / nozzle / speed relationship.
-- **Watch for under-extrusion.** Thin or breaking beads → SPD too low for the chosen feed rate. Re-check the SPD value vs the [calibration curve](hardware/calibration#current-calibration-ccl-altar-01-ratio-pot--1).
-- **Watch for clay starvation.** If the ram bottoms out mid-print, the part fails. Plan ram refills around layer count and known [flow rate](hardware/calibration).
+- **Watch for under-extrusion.** Thin or breaking beads → SPD too low for the chosen feed rate. Re-check the SPD value vs the [calibration curve](calibration#current-calibration-ccl-altar-01-ratio-pot--1).
+- **Watch for clay starvation.** If the ram bottoms out mid-print, the part fails. Plan ram refills around layer count and known [flow rate](calibration).
 
 > 📷 _A finished print on the build plate, ready for unmolding and drying._
 

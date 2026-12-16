@@ -1,43 +1,67 @@
-# 2. Open Settings
+# 2. Review Settings
 
-Click `Settings` at the top of the panel. The Settings dialog opens — a landscape three-column layout grouping the parameters by what they conceptually configure.
+Click **SETTINGS** at the top right of the panel. The Settings dialog groups every parameter into five boxes:
 
-> 📷 _The Settings dialog open, showing all five groups: Material + Build Volume / Tool + Toolpath / Robot + Extruder._
+![The Settings dialog](uploads/screenshots/settings-dialog.png)
 
-## The five groups
-
-| Group | What's in it |
+| Group | What you set there |
 |---|---|
-| **Clay Material** | Preset (Porcelain / Stoneware / Earthenware), bead diameter, max overhang angle, min layer-bond ratio, density, water %, shrinkage compensation |
-| **Build Volume** | Width × Depth × Height in mm (centered on world origin) |
-| **Tool / Nozzle** | Nozzle dropdown (T10 / T11 / T12) — placeholder for the planned nozzle expansion (#12) |
-| **Toolpath** | Spiral / Layer mode, Outer Wall Bracing (+ contact-point count and sinusoidal-vs-zigzag pattern), Spiral follows curve normal, layer height, frames per layer, CCW/CW direction |
-| **Robot / Extruder** | Feed rate, max wrist velocity, spindle speed (S-value), RoboDK paths |
+| **Clay Material** (left, top) | Clay preset, bead diameter, max overhang, density, water %, shrinkage compensation |
+| **Build Volume** (left, bottom) | Width × Depth × Height of the printable envelope, centred on the origin |
+| **Tool / Nozzle** (middle, top) | Which nozzle frame the robot uses (`T10`, `T11`, `T12`) |
+| **Toolpath** (middle) | Base raft, Spiral vs Layer slice, bracing, layer height, direction, frame spacing |
+| **Robot / Extruder** (right) | Feed rate, wrist-speed limit, extruder S-value, RoboDK paths, project name |
 
-For every field's meaning, default, units, and effect, see [Settings reference](settings-reference).
+Hover over any field label to see a tooltip. Every field (meaning, unit, default, range) is in the [Settings reference](settings-reference).
 
-## Click OK to unlock the workflow
+## A good first setup
 
-The first time you click `OK` in a Rhino session, the rest of the workflow buttons (`1. Slice`, `2. Analyze`, `3. Send to RoboDK`, `Run All`, `Preview Clay Model`) unlock. This is a deliberate gate — it prevents you from running with stale defaults you haven't reviewed.
+For a first spiral print with the lab's StoneFlower BIG extruder and the 2.5 mm nozzle:
 
-> 📷 _Panel before vs after first Settings → OK, showing the grayed-out buttons becoming active._
+| Field | Start with | Why |
+|---|---|---|
+| Preset | Stoneware | The lab's default clay body |
+| Bead diameter | 2.5–3.0 mm | About the nozzle diameter. It sets the wall thickness of a spiral part. |
+| Layer height | 1.5–2.0 mm | Must be **≤ bead diameter**. About 0.6× the bead gives good bonding. |
+| Frame spacing | 1.0–2.0 mm | Smaller is smoother but gives a longer program |
+| Feed rate | 30 mm/s | Inside the extruder's 30–45 mm/s sweet spot ([Extruder](extruder)) |
+| Spindle speed (S) | 116–428 | The extruder's 1–3 rot/s sweet spot ([Calibration](calibration)) |
+| Nozzle tool | T10 | Must match the nozzle actually mounted on the robot |
+| Station template | `…\robodk_station\3DP_v0.4.rdk` | From the release bundle |
 
-## Auto-rebuild on settings change
+## OK unlocks the workflow
 
-If you've already sliced once and then change settings, **closing the dialog with `OK` re-runs the slice pipeline against the same geometry** — no need to click `1. Slice` again. Useful for tweaking shrinkage %, layer height, or base count and watching the toolpath regenerate live.
+The first time you click **OK** in a Rhino session, the panel's workflow unlocks: step **01** turns active, and **02**, **03**, **RUN ALL** and **PREVIEW CLAY** become clickable. This is deliberate. It stops you from printing with values left over from someone else's session.
 
-The exception: **Layer + Outer Wall Bracing**. That mode prompts mid-slice for flip + offset distance, so the auto-rebuild falls back to a "click Slice" message and you trigger it manually.
+| Before Settings → OK | After Settings → OK |
+|---|---|
+| ![Panel locked](uploads/screenshots/panel-locked.png) | ![Panel unlocked](uploads/screenshots/panel-unlocked.png) |
+
+**OK** also saves the settings to disk, so they are there the next time you open Rhino. You still have to click OK once per session.
+
+**Cancel** closes the dialog without changing anything.
+
+## Changing settings after a slice
+
+If you have already sliced and then change settings, **OK re-runs the slice** on the same part with the new values. You don't have to click Slice again. This is handy for tweaking layer height, frame spacing or shrinkage and watching the toolpath update.
+
+The exception is **Layer slice + Outer Wall Bracing**. It asks questions on the command line, so after OK you click **PICK GEOMETRY & SLICE** yourself.
+
+## Quick switches on the panel
+
+You don't have to open the dialog for the two most common changes:
+
+- **PORCELAIN / STONEWARE / EARTHENWARE** applies that clay preset (bead diameter, max overhang, density, layer-bond ratio). The *Clay material* card updates immediately.
+- **SPIRAL SLICE / LAYER SLICE** switches the toolpath mode. The summary under **01 Slice** updates.
+
+Both take effect immediately for the next slice. They are written to disk the next time you click **OK** in Settings.
 
 ## Import / Export
 
-The dialog has `Import…` and `Export…` buttons that round-trip the entire configuration as a JSON file. Useful for:
+**Export…** (bottom left) saves the whole configuration to a `.json` file of your choice. **Import…** loads one into the dialog; nothing is applied until you click **OK**. Use this to:
 
-- Versioning lab configurations alongside parts
-- Sharing setups between machines
-- Capturing a known-good config before experiments
+- keep a known-good configuration next to a part file,
+- share a setup between lab computers,
+- save the state before an experiment, so you can go back.
 
-The exported file mirrors the on-disk `settings.json` schema — see [Settings reference](settings-reference) for the structure.
-
-> 📷 _Settings dialog with Import/Export buttons highlighted at the bottom._
-
-Next: [3. Slice](pipeline/03-slice).
+Next: [3. Slice](03-slice).
