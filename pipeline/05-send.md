@@ -41,7 +41,7 @@ For the full diagram see [`ARCHITECTURE.md` § 4](https://github.com/CyberCraftL
 | Plugin setting | RoboDK parameter | Effect |
 |---|---|---|
 | **Feed rate** | `SpeedOperation` | Speed along the curve while printing |
-| `TravelSpeed` (JSON only, default 166.7 mm/s) | `SpeedRapid` | Approach and retract speed |
+| **Travel speed** (default 10 mm/s) | `SpeedRapid` | Approach and retract speed |
 | **Spindle speed** | `CallPathStart` event | `S<value>`: extruder on at the first curve point |
 | (always `S1`) | `CallPathFinish` event | Extruder off after the last point. `S1` is the lowest valid value, see [G-code conventions](gcode-conventions) |
 | **Nozzle tool** | reference frame | `T10` / `T11` / `T12` becomes the program's reference; the post turns it into `T<n> M6` |

@@ -37,7 +37,7 @@ These conventions exist for hardware reasons. Violating them either breaks the c
 
 ### S1 idle, slow plunge and retract
 
-`S1` means extruder off; it ends every print pass, and the post moves it 0.25 s earlier to allow for clay still flowing. Approach and retract should run at 10 mm/s (`F600`); in plugin programs that speed comes from `Robot.TravelSpeed`. Don't change either without testing on scrap. See [G-code conventions](gcode-conventions).
+`S1` means extruder off; it ends every print pass, and the post moves it 0.25 s earlier to allow for clay still flowing. Approach and retract should run at 10 mm/s (`F600`); in plugin programs that's Settings → **Travel speed**. Don't change either without testing on scrap. See [G-code conventions](gcode-conventions).
 
 ### G-code only via the official RoboDK post-processor
 

@@ -61,7 +61,7 @@ If the dry run is clean, run again with the extruder enabled.
 ## Safety conventions
 
 - Every print pass ends with `S1` (extruder off, true zero flow). Never change it in the `.nc` file.
-- Approach and retract should run at 10 mm/s (`F600`); fast vertical moves tear the layer below. The speed comes from `Robot.TravelSpeed`, so check it in the `.nc` before the run. See [G-code conventions](gcode-conventions#approach-and-retract-slow).
+- Approach and retract should run at 10 mm/s (`F600`); fast vertical moves tear the layer below. The speed is Settings → **Travel speed**; check it in the `.nc` before the run. See [G-code conventions](gcode-conventions#approach-and-retract-slow).
 - [G-code conventions](gcode-conventions) has the full list.
 
 ## After the run

@@ -42,16 +42,10 @@ How a plugin program actually moves:
 | Move | Speed | Set by |
 |---|---|---|
 | Joint move to the start pose | `F3000` (50 mm/s) | Fixed in the post (`RAPID_FEED_MM_MIN`) |
-| Approach to the first point, retract after the last | `Robot.TravelSpeed` | `settings.json` only, default **166.7 mm/s (`F10002`)** |
+| Approach to the first point, retract after the last | **Travel speed** | Settings dialog, default 10 mm/s (`F600`) |
 | Printing | **Feed rate** | Settings dialog |
 
-The default travel speed is far above the convention. Until it gets a field in the Settings dialog, set it in `%APPDATA%\McNeel\Rhinoceros\8.0\Plug-ins\CCL_Clay3DP\settings.json` (with Rhino closed):
-
-```json
-"TravelSpeed": 10.0
-```
-
-It sits in the `Robot` section. Check the result in the `.nc`: the move right before `S<n>` and the last move before `#HSC OFF` should show `F600.000`. See [Settings reference](settings-reference).
+Set it in **Settings → Robot / Extruder → Travel speed**. Before 1.3.0 it was only in `settings.json`, with a default of 166.7 mm/s (`F10002`), and saved settings keep their old value, so **check it after updating**. In the `.nc`, the move right before `S<n>` and the last move before `#HSC OFF` should show `F600.000`. See [Settings reference](settings-reference).
 
 ## Dwell units: ms in, seconds out
 

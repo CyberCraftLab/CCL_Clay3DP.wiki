@@ -79,6 +79,7 @@ JSON keys: `Base.EnableBase`, `Base.LayerCount`, and `Helix.*`: `SpiralSlice`, `
 | Field | Unit / range | Default | What it does |
 |---|---|---|---|
 | **Feed rate** | mm/s, 1–500 | 100 | Nozzle speed along the toolpath while printing. It becomes RoboDK's operation speed and drives the **Robot** heatmap. For clay, 30–45 mm/s is the extruder's sweet spot ([Extruder](extruder)). |
+| **Travel speed** | mm/s, 1–500 | 10 | Approach to the first point and retract after the last (RoboDK's rapid speed). Lab convention: **10 mm/s (`F600`)**; fast moves through wet clay tear the layer below. Before 1.3.0 this was JSON-only with a default of 166.7: settings saved by an older version keep their value, so check it after updating. See [G-code conventions](gcode-conventions#approach-and-retract-slow). |
 | **Max wrist vel.** | °/s, 1–360 | 90 | Wrist-rotation limit for the **Robot** heatmap. Match it to the KUKA's joint limits. |
 | **Spindle speed (S value)** | 0–9999 | 500 | The raw `S` value sent to the extruder when printing starts. On CCL-ALTAR-01 (ratio pot = 1): **RPM = 0.386 · S + 14.94** for S ≥ 50. Sweet spot: S = 116–428 (1–3 rot/s). See [Calibration](calibration). |
 | **RoboDK executable** | path | `C:\RoboDK\bin\RoboDK.exe` | Where RoboDK is installed. **…** opens a file picker. |
@@ -89,7 +90,6 @@ Not in the dialog (JSON only):
 
 | JSON key | Default | What it does |
 |---|---|---|
-| `Robot.TravelSpeed` | 166.7 mm/s | Non-printing travel speed passed to RoboDK |
 | `Robot.RoboDKPythonExe` | `C:\RoboDK\Python-Embedded\python.exe` | The Python interpreter that drives RoboDK |
 | `Robot.RoboDKApiPath` | `C:\RoboDK\Python` | The RoboDK Python API |
 
