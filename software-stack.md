@@ -26,6 +26,7 @@ The C# plugin in this repository. Responsibilities:
 - Run the printability analyzer (clay overhang and robot wrist speed, shown as heatmaps)
 - Bake everything back to Rhino layers
 - Hand the frames + station settings off to RoboDK via a Python subprocess
+- Report whether RoboDK's program is complete
 
 Internal architecture is documented exhaustively in [`ARCHITECTURE.md`](https://github.com/CyberCraftLab/CCL_Clay3DP/blob/main/ARCHITECTURE.md) at the code repo root. The dependency direction is: **UI → Settings → Analysis → RoboDK → Core → Models** (Models is the leaf, has no deps).
 

@@ -4,6 +4,23 @@ CCL_Clay3DP follows [Semantic Versioning](https://semver.org/) with an `-alpha` 
 
 Download the latest from **[Releases](https://github.com/CyberCraftLab/CCL_Clay3DP/releases)** on GitHub.
 
+## Not yet released
+
+These changes are in the current source and will be in the next release. The rest of this wiki already describes them. **If you use the 1.3.0-alpha download, this is what is different for you:**
+
+| Topic | Current source | 1.3.0-alpha |
+|---|---|---|
+| **Opening the panel** | Ready to use with your saved settings | Locked until you click **Settings → OK**, once per Rhino session |
+| **Default layer height** | 2.0 mm | 4.0 mm, larger than the default bead: lower it before your first slice |
+| **Preset and mode switch in the panel** | Saved, and the part is re-sliced | Only for the next slice; saved with the next **Settings → OK** |
+| **Settings** | Marks problems while you type | No checks while typing |
+| **Run all** | Shows a summary and asks before sending | Sends at once. ⚠ After a cancelled pick or a refused slice it can send the **previous** part |
+| **Send** | Refuses a toolpath that no longer matches the part or settings | ⚠ Sends it. Always slice again after a change |
+| **After Send** | The panel says whether the program is ready, incomplete or missing | Step 03 turns green as soon as the toolpath is handed over. Check the [log](05-send#if-something-goes-wrong) |
+| **Analyze** | Says how much of the surface is too steep | Always says "issues 0" |
+
+The KUKA post-processor and the RoboDK station have not changed since 1.3.0-alpha. To get these changes now, [build from source](install#path-b-build-from-source). The complete list is in the [CHANGELOG](https://github.com/CyberCraftLab/CCL_Clay3DP/blob/main/CHANGELOG.md) under *Unreleased*.
+
 ## Released versions
 
 | Version | Date | Highlights |
@@ -49,6 +66,7 @@ For maintainers cutting a new release:
 - [ ] Add a CHANGELOG.md entry under `## [X.Y.Z-alpha] — <date>` with Added / Changed / Fixed / Removed / Migration sections as relevant
 - [ ] Bump the version line in `README.md` (top of file)
 - [ ] Clean build: `dotnet build -c Release`
+- [ ] Both test sets pass: `dotnet test Tests`, and `dotnet run` in `RhinoTests` ([Contributing → Tests](contributing#tests))
 - [ ] Run gitleaks on the working tree (`gitleaks detect`) and confirm zero findings. The pre-commit hook and the GitHub `gitleaks` Action check again on every commit and PR
 
 ### Tag and push
@@ -74,7 +92,7 @@ For maintainers cutting a new release:
 ### Post-release
 
 - [ ] Bump csproj `<Version>` to next planned (e.g. `1.2.2-alpha`) on a follow-up commit so working state isn't tagged the same as released
-- [ ] Update [Releases](releases) page on this wiki with the new entry
+- [ ] Update [Releases](releases) page on this wiki with the new entry, and empty its "Not yet released" section. Remove the "current source" notes on [Home](home) and [The pipeline](pipeline)
 - [ ] If the release introduced new fields / settings / CLI flags, update [Settings reference](settings-reference) and [Pipeline](pipeline) pages
 
 ## Past slips worth remembering

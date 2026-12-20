@@ -15,7 +15,7 @@ This page covers the full install on **Windows**. macOS is not supported; see [t
 | **RoboDK** | RoboDK 6.0.x, installed at `C:\RoboDK\`. The plugin uses RoboDK's own embedded Python (`C:\RoboDK\Python-Embedded\python.exe`) and its Python API (`C:\RoboDK\Python`), which come with RoboDK. You do not install Python separately. |
 | **RoboDK license** | A license that allows program generation and post-processing (the free trial or a lab license) |
 | **Robot station** | The bundled `robodk_station/3DP_v0.4.rdk`. It already contains the KUKA KR 10 R1100-2, the nozzle frames `T10`/`T11`/`T12`, the build plate `BasePlate02` and the `3DP_Template` machining project. |
-| **.NET** | .NET Framework 4.8. It is already on Windows 10/11; you only need the SDK if you build from source. |
+| **.NET** | .NET Framework 4.8. It is already on Windows 10/11. To build from source you also need the [.NET SDK](https://dotnet.microsoft.com/download) (the lab and GitHub use version 9). |
 
 > ⚠ **Lab-coupled.** This plugin is built around the CCL-ALTAR-01 cell. If your robot, TCPs or post-processor differ, see [Adapting to your own lab](contributing#adapting-to-your-own-lab). You will need to rebuild from source.
 
@@ -126,9 +126,9 @@ Same as Path A, steps 3 and 4. The files live in the repo at `PostProcessor/` an
 
 1. **Open Rhino 8** and type **`CCL_Clay3DP`** in the command line. The Clay3DP panel docks on the right. You can drag its tab anywhere, like any Rhino panel.
 
-   On first open everything is greyed out, and the console says **"Open Settings to begin"**:
+   On a fresh install everything is greyed out, and the console says **"Open Settings to begin"**:
 
-   ![The panel before Settings has been reviewed: all steps locked](uploads/screenshots/panel-locked.png)
+   ![The panel on a fresh install: all steps locked](uploads/screenshots/panel-locked.png)
 
 2. Click **SETTINGS** (top right of the panel). The Settings dialog opens:
 
@@ -137,15 +137,17 @@ Same as Path A, steps 3 and 4. The files live in the repo at `PostProcessor/` an
 3. Check at least these fields. Every field is explained in the [Settings reference](settings-reference).
    - **Robot / Extruder → RoboDK executable:** normally `C:\RoboDK\bin\RoboDK.exe`.
    - **Robot / Extruder → Station template:** click **…** and pick `robodk_station\3DP_v0.4.rdk` from the folder you unzipped.
-   - **Layer height ≤ Bead diameter.** On a fresh install the defaults are a layer height of 4.0 mm and a bead diameter of 3.0 mm. That combination is rejected when you slice, so lower the layer height (for example 1.5–2.5 mm) or raise the bead diameter.
+   - **Spindle speed (S value)** and **Feed rate:** the defaults (S500, 100 mm/s) are above what the lab prints with. See [a good first setup](02-settings#a-good-first-setup).
+
+   Problems are shown below the field while you type. **Red** blocks **OK** (the layer height is larger than the bead). **Orange** is only a warning, for example when a file isn't there.
 
 4. Click **OK**. Settings are saved, and the panel unlocks: step **01 Slice** becomes active and the buttons light up.
 
-   ![The panel after Settings → OK: steps unlocked](uploads/screenshots/panel-unlocked.png)
+   ![The panel when it is ready: step 01 is next](uploads/screenshots/panel-unlocked.png)
 
 You are ready to print. Continue with [The pipeline](pipeline).
 
-> The **Settings → OK** review is required **once per Rhino session**, on purpose: it stops you from printing with stale values from a previous day.
+> You do this **only once**. From then on the panel opens ready to use, with the settings you saved last. Steps 01 and 03 show the values that will be used, so glance at them before you print, above all if someone else used the computer. The panel asks for Settings again only if the saved file can't be read or its layer height is larger than the bead.
 
 ---
 
@@ -156,7 +158,7 @@ You are ready to print. Continue with [The pipeline](pipeline).
 3. Copy the new post-processor into `C:\RoboDK\Posts\` (Path A, step 3). The [CHANGELOG](https://github.com/CyberCraftLab/CCL_Clay3DP/blob/main/CHANGELOG.md) says whether it changed.
 4. Your settings are kept. They live in `%APPDATA%\McNeel\Rhinoceros\8.0\Plug-ins\CCL_Clay3DP\settings.json`, and older files are migrated automatically.
 
-The version is shown in the yellow badge at the top of the panel (for example **ALPHA 1.3.0**).
+The version is shown in the yellow badge at the top of the panel (for example **ALPHA 1.3.0**). In a very narrow panel the badge is hidden. A build from the current source shows the same badge as the 1.3.0-alpha download until the next release.
 
 ---
 
@@ -166,10 +168,13 @@ The version is shown in the yellow badge at the top of the panel (for example **
 |---|---|
 | `CCL_Clay3DP` is not in the Plug-ins list after Install | Rhino was running when you replaced the DLL. Close Rhino, reopen it, and install again. |
 | `Unknown command: CCL_Clay3DP` | The plugin is not loaded. Check `_PlugInManager`: the entry must say **Loaded: Yes**. Install the DLL with **Install…**; copying it into a folder is not enough. |
-| All panel buttons stay grey | Open **SETTINGS** and click **OK** once. The panel unlocks after the first review in each session. |
-| "Layer height exceeds bead diameter" on the first Slice | Fresh-install defaults (4.0 mm layer, 3.0 mm bead). Lower the layer height in Settings. See [Slice → safety checks](03-slice#safety-checks). |
+| All panel buttons stay grey | There are no usable saved settings yet. Open **SETTINGS**, fix anything marked in red and click **OK**. (1.3.0-alpha asks for this once in every Rhino session.) |
+| **OK** in Settings is grey | The layer height is larger than the bead diameter. Lower it, or choose a clay with a larger bead. |
+| "Layer height exceeds bead diameter" on the first Slice | Only in 1.3.0-alpha, whose fresh-install defaults don't fit together (4.0 mm layer, 3.0 mm bead). Lower the layer height in Settings. See [Slice → safety checks](03-slice#safety-checks). |
+| "Saved settings could not be read" | `settings.json` is damaged. The defaults are in use. When you save, the old file is kept next to the new one as `settings.unreadable-<date>.json`. |
 | "Build volume exceeded" when slicing | The part (after shrinkage scaling) is bigger than the configured build volume. Scale the part, or check the Build Volume values in Settings. |
-| Send to RoboDK opens RoboDK, but no program appears | Check that the post-processor is in `C:\RoboDK\Posts\` with the exact filename, and that **Station template** points at `3DP_v0.4.rdk`. Then read the log file named in the Rhino command line. See [Send to RoboDK → if something goes wrong](05-send#if-something-goes-wrong). |
+| "The transfer to RoboDK failed", "RoboDK could not create a program" or "The program in RoboDK is incomplete" | See [Send to RoboDK → if something goes wrong](05-send#if-something-goes-wrong). |
+| RoboDK asks you to pick a post-processor | The KUKA post is missing in `C:\RoboDK\Posts\`, or its filename is different. Repeat Path A, step 3. |
 | `3DP_Template machining project not found` | The station file is not the CCL template, or it was modified. Point **Station template** at the original `3DP_v0.4.rdk` from the release bundle. |
 | Build fails with "file in use" | Rhino has the DLL locked. Close Rhino and rebuild. |
 

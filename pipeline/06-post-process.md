@@ -1,8 +1,10 @@
 # 6. Simulate + post-process in RoboDK
 
-After [Send](05-send), RoboDK holds a robot program, but it exists only inside RoboDK. This step checks it in simulation and then writes the **`.nc` file** the KUKA controller runs. The bundled CCL post-processor does that conversion.
+After [Send](05-send), and once the panel says *"the program is ready"*, RoboDK holds a robot program, but it exists only inside RoboDK. This step checks it in simulation and then writes the **`.nc` file** the KUKA controller runs. The bundled CCL post-processor does that conversion.
 
 ## 1. Simulate
+
+The panel only checks that the robot can reach the whole path. Collisions show up here.
 
 Double-click the program at the bottom of the station tree (e.g. `3DP_T10_F30_S250_LH1.5`). The robot carries the build plate under the fixed nozzle through the whole print. Use the simulation speed control in the toolbar to speed it up.
 

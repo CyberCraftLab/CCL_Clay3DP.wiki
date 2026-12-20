@@ -2,6 +2,8 @@
 
 After slicing, choose a channel under **02 Analyze** (**CLAY**, **ROBOT** or **BOTH**) and click **ANALYZE PRINTABILITY**. The plugin colours a copy of your part as a **green → yellow → red heatmap** on the layer `3DP::Heatmap`. Green prints easily; red is where trouble is likely. The rail marks **02** done.
 
+The console also says how much is too steep, for example *"16% of the surface is steeper than 20°."* The flat bottom and top don't count. If nothing is too steep, no such line appears. This number always refers to your *Max overhang angle*, whichever channel you show.
+
 Analyze is a check, not a gate: Send to RoboDK works whether or not you analyze first. Use it before you spend robot time on a new shape.
 
 ![The same vase analysed with the Clay, Robot and Both channels](uploads/screenshots/heatmap-three-channels.jpg)
@@ -38,7 +40,7 @@ The limits come from your Settings: **Clay Material → Max overhang angle**, an
 - **Design loop:** change the geometry or material, slice, analyze, and watch the red zones shrink.
 - **Communication:** show a non-CAD collaborator where a part will struggle, in plain red/yellow/green.
 
-The heatmap is an extra object on `3DP::Heatmap`. Hide that layer to see the toolpath again. It is cleared on the next slice.
+The heatmap is an extra object on `3DP::Heatmap`. Hide that layer to see the toolpath again. It is cleared on the next slice. [Run all](pipeline#run-all) analyzes too, and repeats the warning in its summary.
 
 ## Preview Clay
 

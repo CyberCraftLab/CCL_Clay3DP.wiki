@@ -4,6 +4,8 @@ A Rhino 8 plugin that turns a Rhino 3D part into a robot program for clay 3D pri
 
 > **Status:** Alpha 1.3.0. It is in active use at the CyberCraft Lab, but it is not feature-frozen and has not been independently audited. **Always simulate a generated robot program in RoboDK before running it on real hardware.**
 
+> **This wiki describes the current source.** The 1.3.0-alpha download is a little older and behaves differently in places: see [what is different in 1.3.0-alpha](releases#not-yet-released).
+
 ![CCL-ALTAR-01 printing a clay part](uploads/adb4c25e23b3364723ed21b1e6052ada/PXL_20251126_143954175_3.jpg)
 
 ## Start here
@@ -35,10 +37,10 @@ The plugin lives in one docked panel inside Rhino. The panel walks you through t
 ## How a print is made
 
 1. **Pick geometry.** Model a closed part in Rhino (or import one).
-2. **Review Settings.** Pick the clay, nozzle, toolpath mode and robot speeds. You must click **OK** once per session before anything else unlocks.
+2. **Review Settings.** Pick the clay, nozzle, toolpath mode and robot speeds. Your saved settings are loaded every time; only a fresh install asks you to open Settings first.
 3. **Slice.** The plugin moves the part to the build-plate origin and bakes a spiral (vase) or layer-by-layer toolpath, plus a skirt.
-4. **Analyze.** A red/yellow/green heatmap shows where the part may sag or where the robot wrist works hard.
-5. **Send to RoboDK.** RoboDK opens the CCL station with your toolpath loaded as a machining project.
+4. **Analyze.** A red/yellow/green heatmap shows where the part may sag or where the robot wrist works hard, and the console says how much of it is too steep.
+5. **Send to RoboDK.** RoboDK opens the CCL station with your toolpath loaded as a machining project. The panel tells you whether the robot can follow all of it.
 6. **Post-process.** RoboDK and the bundled KUKA CNC ISG post-processor turn the program into a `.nc` file.
 7. **Run.** Load the `.nc` on the KUKA controller, dry-run it, then print.
 

@@ -6,19 +6,19 @@ This page documents the clay-side parameters: presets, water % convention, and s
 
 The plugin ships three presets (`Models/ClayPresets.cs`). Pick one with the chips in the panel or in **Settings → Clay Material → Preset**. A preset sets these fields; everything else stays as it was:
 
-| Preset | Bead diameter | Max overhang | Min layer bond ratio | Density | Use for |
-|---|---|---|---|---|---|
-| **Porcelain** | 2.0 mm | 15° | 0.6 | 2.4 g/cm³ | Fine, smooth surfaces, small parts |
-| **Stoneware** (default) | 3.0 mm | 20° | 0.5 | 2.2 g/cm³ | General purpose |
-| **Earthenware** | 5.0 mm | 25° | 0.4 | 1.8 g/cm³ | Coarse textures, large parts |
+| Preset | Bead diameter | Max overhang | Density | Use for |
+|---|---|---|---|---|
+| **Porcelain** | 2.0 mm | 15° | 2.4 g/cm³ | Fine, smooth surfaces, small parts |
+| **Stoneware** (default) | 3.0 mm | 20° | 2.2 g/cm³ | General purpose |
+| **Earthenware** | 5.0 mm | 25° | 1.8 g/cm³ | Coarse textures, large parts |
 
-Choose **Custom** to keep your own values; a preset overwrites them when you select it.
+Choose **Custom** to keep your own values; a preset overwrites them when you select it. The chips in the panel ask first if you had entered your own.
 
 What each field does today:
 
 - **Bead diameter** sets the wall thickness, the base-infill spacing (1.5 × bead), the bracing overlap and the Preview Clay bead. Layer height must not exceed it.
 - **Max overhang** drives the **Clay** heatmap in [Analyze](04-analyze): red at 1.5 × this angle.
-- **Min layer bond ratio** and **density** are stored with the preset but nothing in the current pipeline reads them.
+- **Density** is stored with the preset, but nothing in the current pipeline reads it.
 - The preset also picks the Preview Clay render material (colour, roughness; Porcelain gets a little subsurface scattering for its translucency).
 
 > 📷 _Three side-by-side photos of test prints in each clay type, showing the surface-finish difference._

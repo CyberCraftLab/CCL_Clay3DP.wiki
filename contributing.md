@@ -6,9 +6,10 @@ This page covers what you need to know to contribute code, post-processor change
 
 - **Windows 10 or 11** (64-bit)
 - **Rhino 8** (with the plugin loaded for testing)
-- **.NET Framework 4.8 SDK** (Visual Studio 2022 includes it; standalone via the .NET Framework Developer Pack)
+- **[.NET SDK](https://dotnet.microsoft.com/download)** (GitHub builds with version 9). The plugin targets .NET Framework 4.8
+- **Python** on the PATH, for the tests of the RoboDK script
 - **Visual Studio 2022** or **VS Code with C# Dev Kit** — the solution is `3DP.sln` at the repo root
-- **RoboDK** for end-to-end testing. The plugin uses RoboDK's own Python (`C:\RoboDK\Python-Embedded\python.exe`) and API (`C:\RoboDK\Python`); no separate Python install is needed
+- **RoboDK** for end-to-end testing. The plugin uses RoboDK's own Python (`C:\RoboDK\Python-Embedded\python.exe`) and API (`C:\RoboDK\Python`); it needs no separate Python install
 
 ```bash
 git clone https://github.com/CyberCraftLab/CCL_Clay3DP.git
@@ -18,9 +19,22 @@ dotnet build
 
 The output `bin/Debug/CCL_Clay3DP.dll` can be loaded in Rhino via `_PlugInManager → Install…`. **Close Rhino before re-building** — Rhino locks loaded DLLs.
 
+## Tests
+
+| Command | What it checks | Needs |
+|---|---|---|
+| `dotnet test Tests` (in the repo root) | Settings, presets, the RoboDK script and how its result is read | Python |
+| `dotnet run` (in `RhinoTests`) | Slices six parts in 26 ways in hidden Rhinos and compares the toolpaths with `toolpaths.txt`. Also goes through Send, Run all, the quick switches and Settings. About 15 seconds. | Rhino 8 with a licence |
+
+Both use temporary settings and never contact RoboDK, so Rhino and RoboDK can stay open.
+
+GitHub builds the plugin, runs the first set and checks the post-processor's syntax on every pull request. It can't slice, because that needs Rhino. **Run the Rhino checks yourself before you open a pull request.**
+
+If you changed toolpaths on purpose, `dotnet run --accept` saves the new ones. Check the differences in `toolpaths.txt` before you commit them.
+
 ## Architecture before code
 
-Before changing anything non-trivial, read [`ARCHITECTURE.md`](https://github.com/CyberCraftLab/CCL_Clay3DP/blob/main/ARCHITECTURE.md) — eight Mermaid diagrams + tables documenting:
+Before changing anything non-trivial, read [`ARCHITECTURE.md`](https://github.com/CyberCraftLab/CCL_Clay3DP/blob/main/ARCHITECTURE.md) — Mermaid diagrams + tables documenting:
 
 - Folder map and dependency direction
 - Every panel button and what it triggers
@@ -60,6 +74,8 @@ dlg.ShowModal();              // parentless
 
 **Never** `dlg.ShowModal(this)` — anchoring to the docked panel causes popups to clip when the panel is narrow or on a screen edge. The convention is consolidated in `CenterOnActiveScreen`'s docstring; respect it.
 
+Questions in the panel go through its overridable methods (`ShowMessage`, `ConfirmSend`, …), so that the Rhino checks can answer them.
+
 Eto layout gotchas worth knowing:
 
 - Use `Size`, not `MinimumSize`, to constrain wrap labels — `MinimumSize` doesn't always trigger reflow.
@@ -75,7 +91,7 @@ Per OTH IT guidelines, **no laptop hostnames, full personal-account paths, or ot
 ## Branching
 
 - `main` — released and release-candidate work; protected on GitHub
-- Feature branches — short-lived, named `<area>-<feature>` (e.g. `settings-ui`, `audit-redact-settings-ini`)
+- Feature branches — short-lived, named `<kind>/<topic>` (e.g. `fix/send-message`, `feature/run-all-summary`, `docs/update`). Delete them after the merge
 - Tags — annotated, named `vX.Y.Z-alpha` (or `vX.Y.Z` post-alpha)
 
 For destructive history operations (filter-repo, force-push, tag rewrite), GitHub branch protection must be toggled before the push, and `--force-with-lease` needs an established remote-tracking ref via `git fetch` first.
@@ -92,7 +108,7 @@ If you're forking CCL_Clay3DP for a different cell, the lab-coupled bits are con
 | `Settings/SettingsDialog.cs` | Nozzle dropdown values (`T10`/`T11`/`T12`) |
 | Your copy of the post-processor | KUKA-specific G-code dialect, lead compensation, dwell unit conversion |
 
-The slicer (`Core/`), printability analyzer (`Analysis/`), and plugin scaffolding (`UI/`, `Settings/`, `Commands/`) are generic and should run on any Rhino 8 install without changes.
+The slicer (`Core/`), printability heatmap (`Analysis/`), and plugin scaffolding (`UI/`, `Settings/`, `Commands/`) are generic and should run on any Rhino 8 install without changes.
 
 Credit back to the CyberCraft Lab and Prof. Barlieb is appreciated but not legally required (Apache-2.0).
 

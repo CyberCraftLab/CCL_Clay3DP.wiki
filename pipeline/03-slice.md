@@ -9,9 +9,11 @@ Click **PICK GEOMETRY & SLICE** (panel step 01) and pick your part. The plugin t
 5. turns them into a robot toolpath (spiral or layers), with a skirt in front,
 6. bakes everything into Rhino layers under **`3DP::`**.
 
-The console shows each stage and ends with the frame count, for example *"frames 20915 · issues 0"*. The rail marks **01** done and moves you on to **02 Analyze**.
+The console shows each stage and ends with the frame count, for example *"frames 20915"*. The rail marks **01** done and moves you on to **02 Analyze**.
 
 ![The vase after a spiral slice: toolpath inside the build-volume box, panel showing the step done](uploads/screenshots/slice-result-window.jpg)
+
+*Taken with 1.3.0-alpha. The current panel shows more values under step 03 and no longer prints "issues".*
 
 ## Spiral slice (vase mode)
 
@@ -89,7 +91,7 @@ Everything under `3DP::` belongs to the plugin and is **cleared and rebuilt on e
 
 The slice refuses, or warns about, physically impossible jobs:
 
-**Layer height > bead diameter.** A layer taller than the bead cannot bond to the one below. The slice is cancelled before anything changes. Fix it in Settings.
+**Layer height > bead diameter.** A layer taller than the bead cannot bond to the one below. Settings already blocks **OK** for such values. If a slice starts with them anyway, for example after switching to a clay with a thinner bead, it is cancelled before anything changes.
 
 ![Layer height exceeds bead diameter popup](uploads/screenshots/popup-layer-height.png)
 
@@ -100,7 +102,7 @@ The slice refuses, or warns about, physically impossible jobs:
 
 ![Build volume exceeded popup](uploads/screenshots/popup-build-volume.png)
 
-**Toolpath larger than the build volume.** After slicing, the complete toolpath (skirt, base and part) is checked again. If it overflows, you get an information popup and **Send to RoboDK is blocked** until a later slice fits. Lower the shrinkage %, scale the part, or correct the build volume, then slice again.
+**Toolpath larger than the build volume.** After slicing, the complete toolpath (skirt, base and part) is checked again. If it overflows, you get an information popup and **Send to RoboDK is blocked** until a later slice fits. Lower the shrinkage %, scale the part, or correct the build volume, then slice again. Overflows of up to 0.01 mm are ignored, because they are only rounding.
 
 **Bracing on free-form geometry.** Refused with a popup before anything changes (see [Outer Wall Bracing](#outer-wall-bracing)).
 

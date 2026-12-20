@@ -39,6 +39,6 @@ When the slice starts, the plugin **moves your selected object** so that the cen
 
 After the first slice, the plugin watches the source object. If you **move, rotate or scale it** (including with the Gumball), the slice re-runs automatically. A continuous Gumball drag is merged into one re-slice about half a second after you let go.
 
-The exception is **Layer slice with Outer Wall Bracing**. That mode asks questions on the command line, so after an edit you click **PICK GEOMETRY & SLICE** again yourself.
+The exception is **Layer slice with Outer Wall Bracing**. That mode asks questions on the command line, so after an edit you click **PICK GEOMETRY & SLICE** again yourself. Until you do, Send refuses the old toolpath.
 
 Next: [2. Review Settings](02-settings).
